@@ -188,6 +188,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .vsdots{display:flex;gap:8px;justify-content:center;margin:14px 0}.vsdots i{width:10px;height:10px;border-radius:50%;background:var(--blue);animation:vd 1s infinite alternate}.vsdots i:nth-child(2){animation-delay:.2s}.vsdots i:nth-child(3){animation-delay:.4s}
 @keyframes vd{from{opacity:.25}to{opacity:1}}
 #vsRoomCode{font-size:34px;text-align:center;letter-spacing:8px}
+.rbk{margin:14px 0 6px}.rbk h3{font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:20px;margin:0 0 8px}
+.rbg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rbc{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#0c1324;min-width:0}
+.rbc small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
+.rbc b{display:block;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:26px;line-height:1.1;color:var(--org)}
+.rbc span{display:block;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbc i{display:block;font-style:normal;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:#1c2a46;border:1px solid var(--blue);padding:10px 16px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:40}
 .toast.show{transform:translate(-50%,0)}
 .how{font-size:13px;color:var(--dim);margin-top:16px;line-height:1.5}
@@ -259,6 +266,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div class="hhead"><h2 class="cond" id="histT">HISTORY</h2><button class="iconbtn" id="histClose" aria-label="Close history"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="hf" id="hf"></div>
   <div class="hsum" id="hsum"></div>
+  <div id="hrec"></div>
   <div class="hlist" id="hlist"></div>
   <div class="hfoot" id="hfoot"></div>
  </div>
@@ -660,7 +668,7 @@ function simSeason(picks,wins,r){
   else if(L.slot==="TE"&&k.yds>=800)a="Pro Bowl";
   else if(L.slot==="DEF"&&(k.sk>=17||k.it>=8))a="Defensive Player of the Year";
   else if(L.slot==="DEF"&&(k.sk>=11||k.it>=5||k.tk>=140))a="Pro Bowl";
-  L.aw=a;delete L.k}
+  L.aw=a}
  return{lines,pf:Math.round(ppg*17),pa:Math.round(pa*17)}
 }
 const ROUNDS=[["Wild Card",89],["Divisional",91],["Conference Championship",92.5],["Super Bowl",93.5]];
@@ -712,13 +720,34 @@ function renderHist(){
  const a=all.filter(x=>histF==="all"||(x.mode||"classic")===histF);
  $("hf").innerHTML=["all","classic","modern"].map(f=>`<button data-f="${f}" aria-pressed="${f===histF}">${f==="all"?"All":f[0].toUpperCase()+f.slice(1)}</button>`).join("");
  for(const b of $("hf").children)b.onclick=()=>{histF=b.dataset.f;renderHist()};
- if(!a.length){$("hsum").innerHTML="";if(!all.length)$("hf").innerHTML="";$("hlist").innerHTML=`<div class="hempty">${histOK?(all.length?"No "+histF+" games yet.":"No finished games yet. Draft a full lineup and it will show up here."):"This browser isn't letting the game save history."}</div>`;$("hfoot").innerHTML="";return}
+ if(!a.length){$("hsum").innerHTML="";$("hrec").innerHTML="";if(!all.length)$("hf").innerHTML="";$("hlist").innerHTML=`<div class="hempty">${histOK?(all.length?"No "+histF+" games yet.":"No finished games yet. Draft a full lineup and it will show up here."):"This browser isn't letting the game save history."}</div>`;$("hfoot").innerHTML="";return}
  const n=a.length,avg=a.reduce((s,x)=>s+x.w,0)/n,best=Math.max(...a.map(x=>x.w)),perf=a.filter(x=>x.w===17).length;
  $("hsum").innerHTML=`<div><b>${n}</b><small>Games</small></div><div><b>${Math.round(avg)}-${17-Math.round(avg)}</b><small>Avg record</small></div><div><b>${best}-${17-best}</b><small>Best</small></div><div><b>${perf}</b><small>17-0s</small></div>`;
+ $("hrec").innerHTML=recordBook(a);
  $("hlist").innerHTML=a.map(x=>`<details class="hg"><summary><span class="hr">${x.w}-${17-x.w}</span><span class="hm"><b>${esc(x.g)}</b>${esc(x.lab)}<span class="mtag">${(x.mode||"classic")==="modern"?"MODERN":"CLASSIC"}</span>${x.post&&x.post.champ?`<span class="mtag" style="background:#f5c542;color:#2b1e00">CHAMPS</span>`:""}<small>${x.r} rtg · ${esc((x.picks.find(p=>p.slot==="QB")||{}).n||"")}</small></span><span class="hd">${fmtDate(x.at)}</span></summary><div class="lineup">${lineupHTML(x.picks)}</div>${x.season?`<div class="ss" style="margin:0 10px 10px"><h3 class="cond">SEASON STATS</h3><div class="tm">${x.post?esc(postLine(x.post,x.w)):""}</div>${x.season.lines.map(L=>`<div class="sr"><b>${esc(L.n)}<i>${L.slot.replace(/\d/,"")} · ${L.G} games</i></b><div>${L.line}</div>${L.aw?`<span class="aw">★ ${esc(L.aw)}</span>`:""}</div>`).join("")}</div>`:""}</details>`).join("");
  $("hfoot").innerHTML=`<button class="hclear" id="hclear">Clear history</button>`;
  $("hclear").onclick=()=>{if(!clearArmed){clearArmed=true;$("hclear").textContent="Tap again to delete all "+all.length+" games";return}try{localStorage.removeItem(HKEY)}catch(e){}renderHist()};
 }
+const RB_STATS=[
+ ["Passing yards",L=>L.slot==="QB"&&L.k.yds],["Passing TDs",L=>L.slot==="QB"&&L.k.td],
+ ["Rushing yards",L=>L.slot==="RB"&&L.k.ry],["Rushing TDs",L=>L.slot==="RB"&&L.k.td],
+ ["Receptions",L=>/^(WR|TE)/.test(L.slot)&&L.k.rec],["Receiving yards",L=>/^(WR|TE)/.test(L.slot)&&L.k.yds],
+ ["Receiving TDs",L=>/^(WR|TE)/.test(L.slot)&&L.k.td],["Tackles",L=>L.slot==="DEF"&&L.k.tk],
+ ["Sacks",L=>L.slot==="DEF"&&L.k.sk],["Interceptions",L=>L.slot==="DEF"&&L.k.it]];
+// older saved games only kept the text line, so read the numbers back out of it
+function statsOf(L){if(L.k)return L.k;const t=L.line||"",n=re=>{const m=t.match(re);return m?parseFloat(m[1].replace(/,/g,"")):0};
+ if(L.slot==="QB")return{yds:n(/^([\d,]+) yds/),td:n(/([\d]+) TD/),it:n(/([\d]+) INT/)};
+ if(L.slot==="RB")return{ry:n(/car · ([\d,]+) yds/),td:n(/([\d]+) TD/)};
+ if(/^(WR|TE)/.test(L.slot))return{rec:n(/^([\d]+) rec/),yds:n(/rec · ([\d,]+) yds/),td:n(/([\d]+) TD/)};
+ return{tk:n(/^([\d]+) tkl/),sk:n(/([\d.]+) sacks/),it:n(/([\d]+) INT/)}}
+function recordBook(games){
+ const best=RB_STATS.map(()=>null);
+ for(const g of games){if(!g.season||!g.season.lines)continue;
+  for(const L0 of g.season.lines){const L={...L0,k:statsOf(L0)};RB_STATS.forEach(([,f],i)=>{const v=f(L);if(typeof v==="number"&&v>0&&(!best[i]||v>best[i].v))best[i]={v,L,g}})}}
+ if(!best.some(Boolean))return"";
+ return`<div class="rbk"><h3>YOUR RECORD BOOK</h3><div class="rbg">`+RB_STATS.map(([lab],i)=>{const b=best[i];if(!b)return"";
+  const pk=(b.g.picks||[]).find(p=>p.n===b.L.n),from=pk?`${pk.t} ${eraL(pk.e)} · `:"";
+  return`<div class="rbc"><small>${lab}</small><b>${b.v.toLocaleString()}</b><span>${esc(b.L.n)}</span><i>${esc(from)}went ${b.g.w}-${17-b.g.w} · ${(()=>{try{return new Date(b.g.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}catch(e){return""}})()}</i></div>`}).join("")+`</div></div>`}
 function openHist(){renderHist();$("hist").hidden=false;document.body.style.overflow="hidden";$("histClose").focus()}
 function closeHist(){$("hist").hidden=true;document.body.style.overflow=""}
 $("histBtn").onclick=openHist;$("histBtn2").onclick=openHist;$("histClose").onclick=closeHist;
