@@ -271,7 +271,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <label class="vsl" for="vsName">Your name (optional)</label>
   <input id="vsName" class="vsin" maxlength="12" autocomplete="off" placeholder="Player">
   <div id="vsMain">
-  <button class="vsgo" id="vsFind">Find a match<small>Get paired with a random player online. You both draft the same spins, live.</small></button>
+  <button class="vsgo" id="vsFind">Find a match<small>Get paired with a random player online. You each spin your own teams and draft live.</small></button>
   <p class="vsl" style="margin-top:18px">Play a friend</p>
   <div class="vsact" style="margin-top:0"><button class="pri" id="vsCreate">Create room</button><button id="vsCpu">Play vs CPU</button></div>
   <div class="vsrow" style="margin-top:10px"><input id="vsCode" class="vsin" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Room code"><button class="vsplay" id="vsJoin">Join</button></div>
@@ -538,7 +538,7 @@ function spin(which){
  let keys,k;
  if(which){keys=altKeys(which);if(!keys.length)return;if(which==="t")S.rt--;else S.re--}
  else keys=Object.keys(DB).filter(k=>inMode(k)&&ok(k));
- if(VS){k=which?seeded(keys.slice().sort(),VS.seed+S.round*104729+(which==="t"?17:31))[0]:seeded(Object.keys(DB).filter(inMode).sort(),VS.seed+S.round*7919).find(ok)}
+ if(VS&&VS.kind!=="online"&&VS.kind!=="cpu"){k=which?seeded(keys.slice().sort(),VS.seed+S.round*104729+(which==="t"?17:31))[0]:seeded(Object.keys(DB).filter(inMode).sort(),VS.seed+S.round*7919).find(ok)}
  else k=rnd(keys);S.busy=true;S.cur=null;if(which)S.cur=null;
  hideSheet();drawTop();drawField();
  animate(k,which,()=>{S.cur=k;S.busy=false;S.filter="ALL";S.q="";$("q").value="";drawTop();drawField();openSheet()});
