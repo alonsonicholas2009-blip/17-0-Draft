@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .chips{display:flex;gap:4px;overflow-x:auto;flex:0 1 auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{height:40px;min-width:40px;padding:0 6px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:#121c30;font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic;font-size:16px;color:var(--dim)}
 .chip.on{border-color:var(--blue);color:#8fb8ff;background:#13234a}
-.note{font-size:11.5px;color:var(--dim);padding:0 14px 2px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:11.5px;color:var(--dim);padding:0 14px 2px;flex:none;line-height:1.35}
 .list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:6px 10px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:#121c30;border:1.5px solid #1e2a44;border-radius:12px;padding:7px 10px;min-height:54px;width:100%;flex:none}
 .row:hover:not(:disabled){border-color:var(--org)}
@@ -214,6 +214,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .dynrow button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--blue);color:#8fb8ff;font-weight:700}
 body.blind .row .st{visibility:hidden}
 #help b{font-size:inherit}#help #helpT{font-size:28px}.steps{margin:12px 0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.35}.steps b{color:#fff}
+details.how{margin:18px 0 6px;font-size:13px;color:var(--dim);line-height:1.45}
+details.how summary{cursor:pointer;font-weight:700;color:#8fb8ff;list-style:none;text-align:center;padding:8px}
+details.how summary::-webkit-details-marker{display:none}
+details.how p{margin:8px 0}details.how b{color:#c8d1e4}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:#1c2a46;border:1px solid var(--blue);padding:10px 16px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:40}
 .toast.show{transform:translate(-50%,0)}
 .how{font-size:13px;color:var(--dim);margin-top:16px;line-height:1.5}
@@ -268,7 +272,12 @@ body.blind .row .st{visibility:hidden}
   <div class="acts"><button class="ab cond" id="share">SHARE RESULTS</button><button class="ab go cond" id="again">DRAFT AGAIN</button></div>
   <div class="acts" style="margin-top:10px;grid-template-columns:1fr"><button class="ab cond" id="chgMode" style="border-color:var(--line)">CHANGE GAME MODE</button></div>
   <button class="hlink" id="histBtn2">View past games</button>
-  <p class="how">Playoffs: 15+ wins earns the #1 seed and a bye, 10+ wins gets in, 9 wins is a coin flip. Each playoff game is decided by your team rating against a tougher opponent every round. Season stats are simulated from each player's real per-season averages over 17 games. Team rating weights the QB 1.5×, the defender 1.2×, the TE 0.8× and everyone else 1×. Pro Bowls, AP first-team All-Pros and MVP/OPOY/DPOY awards won with that team in that decade set a floor: 2+ Pro Bowls = 87+, 5+ Pro Bowls or an All-Pro = 92+, 2+ All-Pros or an OPOY = 95+, an MVP or DPOY = 97+. Otherwise OVR comes from each player's per-season production, ranked against every team's starters in the same role (defenders split into pass rushers, off-ball linebackers and DBs) in the same decade, so backups land below 70. Short track records are capped: 1 season of 8+ games tops out at 84, 2 at 89, 3 at 93. Ratings and honors are hidden during the draft and shown here.</p>
+  <details class="how"><summary>How records and ratings work</summary>
+   <p><b>Record:</b> your team rating decides the season. The QB counts 1.5×, the defender 1.2×, the TE 0.8× and everyone else 1×.</p>
+   <p><b>Playoffs:</b> 15+ wins gets the #1 seed and a bye, 10+ wins gets in, 9 wins is a coin flip. Each round is against a tougher team.</p>
+   <p><b>Ratings:</b> based on each player's per-season stats with that team in that decade (seasons of 8+ games), ranked against every starter at his role. Pro Bowls, All-Pros and MVP/DPOY awards with that team set a minimum. One or two big years with a team can't make a 95+ unless he proved it somewhere else. A few ratings are set by hand.</p>
+   <p><b>Season stats</b> are simulated from each player's real averages. Ratings stay hidden until the draft is over.</p>
+  </details>
  </div>
 </div>
 
@@ -302,9 +311,11 @@ body.blind .row .st{visibility:hidden}
   <div id="vsMain">
   <button class="vsgo" id="vsFind">Find a match<small>Get paired with a random player online. You each spin your own teams and draft live.</small></button>
   <p class="vsl" style="margin-top:18px">Play a friend</p>
-  <div class="vsact" style="margin-top:0"><button class="pri" id="vsCreate">Create room</button><button id="vsCpu">Play vs CPU</button></div>
-  <div class="vsrow" style="margin-top:10px"><input id="vsCode" class="vsin" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Room code"><button class="vsplay" id="vsJoin">Join</button></div>
+  <button class="vsgo alt" id="vsCreate" style="margin-top:0">Create a room<small>You get a 4-letter code to send them.</small></button>
+  <div class="vsrow" style="margin-top:10px"><input id="vsCode" class="vsin" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Got a code? Enter it"><button class="vsplay" id="vsJoin">Join</button></div>
   <p class="vserr" id="vsErr" role="alert"></p>
+  <p class="vsl" style="margin-top:8px">Practice</p>
+  <button class="vsgo alt" id="vsCpu" style="margin-top:0">Play vs CPU<small>A computer drafts its own team against you.</small></button>
   </div>
   <div id="vsWait" hidden><div class="vsbox"><div class="vshd" id="vsWaitT">LOOKING FOR AN OPPONENT</div><div class="vsdots"><i></i><i></i><i></i></div><div class="vscode" id="vsRoomCode" hidden></div><p class="vsl" id="vsWaitS" style="text-align:center"></p></div><div class="vsact" style="grid-template-columns:1fr"><button id="vsCancel">Cancel</button></div></div>
   <div class="vsrec" id="vsRec"></div>
@@ -828,7 +839,7 @@ function dailyDone(wins,picks,post){LS.set("ff17ddone",{d:todayStr(),w:wins,txt:
 function untilTomorrow(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),m=Math.max(1,Math.round((t-n)/6e4));return`${Math.floor(m/60)}h ${m%60}m`}
 function dailyShowDone(){const g=LS.get("ff17ddone",null);if(!g||g.d!==todayStr())return false;
  showVs(`<div class="vsbox"><div class="vshd">DAILY #${g.no} · DONE FOR TODAY</div><div class="rec cond" style="justify-content:center">${g.w}<i> – </i>${17-g.w}</div><div class="vsban p">${esc(g.line)}</div><p class="vsl" style="text-align:center">Next Daily in ${untilTomorrow()}</p></div>
-  <div class="vsact"><button class="pri" id="dCopy">Share result</button><button id="dOther">Other modes</button></div><h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(g.picks)}</div>`);
+  <div class="vsact"><button class="pri" id="dCopy">Share result</button><button id="dOther">Change game mode</button></div><h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(g.picks)}</div>`);
  $("dCopy").onclick=async()=>{try{await navigator.clipboard.writeText(g.txt);toast("Result copied")}catch(e){toast("Couldn't copy here")}};$("dOther").onclick=openMp;return true}
 // --- Gauntlet
 let G=null;
@@ -842,7 +853,7 @@ function gauntletRender(){const n=G.games.filter(g=>g.won).length;
  showVs(`<div class="vsbox"><div class="vshd">GAUNTLET · ${G.r.toFixed(1)} RTG</div><div class="bigstreak">${n}</div><div class="vshd" style="margin:0">${G.over?"STRAIGHT WINS · FINAL":"STRAIGHT WINS"}</div>`+
   (G.over?`<p class="vsl" style="text-align:center">${G.nb?"New personal best!":best?"Best: "+best.w+" straight":""}</p>`:`<p class="vsl" style="text-align:center">Next up: about a ${(81+G.games.length*1.5).toFixed(0)}-rated team. One loss ends it.</p>`)+
   `<div class="gl">${G.games.map((g,i)=>`<div><small>G${i+1}</small><span>${esc(g.opp)} <small>(${g.o.toFixed(0)})</small></span><span class="${g.won?"W":"L"}">${g.won?"W":"L"} ${g.us}-${g.them}</span></div>`).reverse().join("")}</div></div>`+
-  (G.over?`<div class="vsact"><button class="pri" id="gAgain">Draft again</button><button id="gShare">Share</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="gOther">Other modes</button></div>`
+  (G.over?`<div class="vsact"><button class="pri" id="gAgain">Draft again</button><button id="gShare">Share</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="gOther">Change game mode</button></div>`
    :`<div class="vsact"><button class="pri" id="gNext">Play game ${G.games.length+1}</button><button id="gSim">Sim to the end</button></div>`)+
   `<h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(G.picks)}</div>`);
  if(G.over){$("gAgain").onclick=start;$("gOther").onclick=openMp;$("gShare").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Copied")}catch(e){toast("Couldn't copy here")}}}
@@ -861,7 +872,7 @@ function dynRender(){const done=DYN.year>=3,rings=RINGS(DYN),tw=DYN.seasons.redu
  if(done)head=`<div class="bigstreak">${rings}×</div><div class="vshd" style="margin:0">${rings===3?"THREE-PEAT":rings===2?"DYNASTY":rings===1?"CHAMPIONS":"NO RINGS"}</div><p class="vsl" style="text-align:center">${tw}-${51-tw} over 3 seasons${DYN.nb?" · New personal best!":""}</p>`;
  showVs(`<div class="vsbox"><div class="vshd">DYNASTY · ${done?"FINAL":"YEAR "+DYN.year}</div>${head}`+
   DYN.seasons.map((s,i)=>`<div class="dynrow"><b>Y${i+1}</b><span>${s.w}-${17-s.w}<small>${esc(postLine(s.post,s.w))}</small></span><span>${s.post.champ?"🏆":""}</span></div>`).join("")+`</div>`+
-  (done?`<div class="vsact"><button class="pri" id="dyAgain">New dynasty</button><button id="dyShare">Share</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="dyOther">Other modes</button></div>`
+  (done?`<div class="vsact"><button class="pri" id="dyAgain">New dynasty</button><button id="dyShare">Share</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="dyOther">Change game mode</button></div>`
    :`<div class="vsact" style="grid-template-columns:1fr"><button class="pri" id="dyNext">Go to the Year ${DYN.year+1} offseason</button></div>`)+
   `<h3 class="vsh3">YEAR ${DYN.year} LINEUP</h3><div class="lineup">${lineupHTML(picks)}</div>`);
  if(done){$("dyAgain").onclick=start;$("dyOther").onclick=openMp;$("dyShare").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Copied")}catch(e){toast("Couldn't copy here")}}}
