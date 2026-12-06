@@ -23,14 +23,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .play{display:flex;flex-direction:column;flex:1;min-height:0}
 .cond{font-family:"Saira Condensed",Saira,sans-serif;font-weight:800;font-style:italic;letter-spacing:.01em}
 .top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0}
+.iconbtn.lb{width:auto;padding:0 11px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px}.howlink{color:#8fb8ff;font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:12px;padding:4px}.best{white-space:nowrap}
 .iconbtn{width:42px;height:42px;border:1.5px solid var(--line);border-radius:10px;display:grid;place-items:center;background:#0a1120}
 .best{display:flex;align-items:center;gap:8px;background:#0a1120;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;font-weight:700}
 .ball{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b5652c,#6b3410);display:grid;place-items:center}
 .round{text-align:center;margin-top:2px;font-size:19px}
-.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:460px;width:100%;margin:6px auto 0;padding:0 16px}
-.modes button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#0e1626;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.modes b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.modes small{font-size:10.5px;color:var(--dim);font-weight:600;white-space:nowrap}.modes button{padding:0 4px;min-width:0}
-.modes button[aria-checked=true]{border-color:var(--org);background:#2a1606}.modes button[aria-checked=true] b{color:var(--org)}
+.modes{max-width:400px;width:100%;margin:6px auto 0;padding:0 16px}
+#modeBtn{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--org);background:#2a1606;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px}
+#modeBtn b{font-size:22px;color:var(--org);flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlab{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--dim)}.mchg{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#ffd2b0}
 .hf{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.hf button{flex:none}.hf button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--dim);font-weight:600}.hf button[aria-pressed=true]{border-color:var(--blue);color:#8fb8ff;background:#13234a}
 .mtag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:6px;background:#1d2740;color:var(--dim);margin-left:4px;vertical-align:1px}
 .prog{display:flex;gap:6px;justify-content:center;margin:8px 0 10px}
@@ -162,7 +163,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hempty{color:var(--dim);text-align:center;padding:40px 10px}
 .hfoot{text-align:center;margin-top:18px}
 .hclear{min-height:44px;padding:0 16px;color:#ff8a8a;font-weight:600}
-.vsb{border-color:#3b82f6!important}.vsb b{color:#8fb8ff}
 .vsl{font-size:13px;color:var(--dim);font-weight:600;margin:14px 0 6px;display:block}
 .vsin{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#070c17;color:var(--ink);padding:0 12px;font:16px Saira,system-ui,sans-serif}
 .vsgo{display:block;width:100%;text-align:left;margin-top:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(#ff8a2e,#f06a00);color:#fff;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1.1}
@@ -195,7 +195,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .rbc b{display:block;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:26px;line-height:1.1;color:var(--org)}
 .rbc span{display:block;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rbc i{display:block;font-style:normal;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mlist{display:grid;gap:10px}
+.mlist{display:grid;gap:10px}.mgrp{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim);margin:10px 0 -2px}
+.mcard .on{display:inline-block;font-family:Saira,system-ui,sans-serif;font-style:normal;font-size:11px;font-weight:700;background:var(--org);color:#fff;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:4px}
+.mcard.vs{border-color:var(--blue)}.mcard.vs b{color:#8fb8ff}
 .mcard{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#0e1626}
 .mcard[aria-pressed=true]{border-color:var(--org);background:#2a1606}
 .mcard b{display:block;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1.1}
@@ -211,6 +213,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .dynrow small{display:block;color:var(--dim);font-size:12px}.dynrow .up{color:#3ddc84;font-weight:800}.dynrow .dn{color:#ff8a8a;font-weight:800}
 .dynrow button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--blue);color:#8fb8ff;font-weight:700}
 body.blind .row .st{visibility:hidden}
+#help b{font-size:inherit}#help #helpT{font-size:28px}.steps{margin:12px 0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.35}.steps b{color:#fff}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:#1c2a46;border:1px solid var(--blue);padding:10px 16px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:40}
 .toast.show{transform:translate(-50%,0)}
 .how{font-size:13px;color:var(--dim);margin-top:16px;line-height:1.5}
@@ -218,21 +221,22 @@ body.blind .row .st{visibility:hidden}
 .conf i{position:absolute;top:-20px;width:9px;height:14px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:380px){.modes{padding:0 10px;gap:5px}.modes b{font-size:13.5px}.modes small{font-size:9.5px}.st{grid-template-columns:repeat(4,40px)}.st div{font-size:13px}.win span{font-size:34px}.shrr b{display:none}}
-@media(max-height:700px){.win{height:56px}.win span{font-size:32px}.reel h3{font-size:13px}.slot svg{width:50px;height:45px}.slot .lab{font-size:15px}.spinbtn{height:52px;font-size:30px}.hint{display:none}.field{min-height:200px}}
+@media(max-width:350px){.mlab{display:none}.iconbtn.lb span{display:none}.iconbtn.lb{width:42px;padding:0;justify-content:center}}
+@media(max-width:380px){.st{grid-template-columns:repeat(4,40px)}.st div{font-size:13px}.win span{font-size:34px}.shrr b{display:none}}
+@media(max-height:700px){.win{height:56px}.win span{font-size:32px}.reel h3{font-size:13px}.slot svg{width:50px;height:45px}.slot .lab{font-size:15px}.spinbtn{height:52px;font-size:30px}#hint{display:none}.hint{margin-top:2px}.field{min-height:200px}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
  <div class="play">
   <div class="top">
-   <button class="iconbtn" id="restart" aria-label="Start a new draft"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+   <button class="iconbtn lb" id="restart" aria-label="Start a new draft"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg><span>Restart</span></button>
    <div class="best" id="bestPill" style="visibility:hidden"><span class="ball"><svg width="18" height="12" viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="10" ry="6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M8 7h6M9 5.5v3M11 5.5v3M13 5.5v3" stroke="#fff" stroke-width="1"/></svg></span><span>Best <span id="best">—</span></span></div>
-   <button class="iconbtn" id="histBtn" aria-label="Game history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+   <button class="iconbtn lb" id="histBtn" aria-label="Game history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
   </div>
   <div class="round cond" id="round">ROUND 1 / 6 · CLASSIC</div>
   <div class="opps" id="opps" hidden></div>
-  <div class="modes" id="modes" role="radiogroup" aria-label="Game mode"><button role="radio" data-m="classic"><b class="cond">CLASSIC</b><small>All decades</small></button><button role="radio" data-m="modern"><b class="cond">MODERN</b><small>2000s–20s</small></button><button id="mBtn" role="radio"><b class="cond" id="mBtnB">MODES</b><small id="mBtnS">8 more</small></button><button id="vsBtn" class="vsb"><b class="cond">1V1</b><small>Online/CPU</small></button></div>
+  <div class="modes" id="modes"><button id="modeBtn" aria-haspopup="dialog"><span class="mlab">GAME MODE</span><b class="cond" id="modeName">CLASSIC</b><span class="mchg">Change <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button></div>
   <div class="prog" id="prog"></div>
   <div class="reels">
    <div class="reel t"><h3 class="cond">TEAM</h3><div class="win" id="wt"><span class="cond">?</span><small></small></div></div>
@@ -246,7 +250,7 @@ body.blind .row .st{visibility:hidden}
    <div class="los"></div><div class="fb"></div>
   </div>
   <div class="spinwrap" id="spinwrap"><button class="spinbtn cond" id="spin">SPIN</button>
-   <div class="hint" id="hint">Spin a team and a decade, then draft one player from that roster.</div></div>
+   <div class="hint"><span id="hint">Spin a team and a decade, then draft one player from that roster.</span> <button class="howlink" id="helpBtn">How to play</button></div></div>
  </div>
 
  <div class="res" id="res">
@@ -262,6 +266,7 @@ body.blind .row .st{visibility:hidden}
   <div class="lineup" id="lineup"></div>
   <div class="ss" id="ss"></div>
   <div class="acts"><button class="ab cond" id="share">SHARE RESULTS</button><button class="ab go cond" id="again">DRAFT AGAIN</button></div>
+  <div class="acts" style="margin-top:10px;grid-template-columns:1fr"><button class="ab cond" id="chgMode" style="border-color:var(--line)">CHANGE GAME MODE</button></div>
   <button class="hlink" id="histBtn2">View past games</button>
   <p class="how">Playoffs: 15+ wins earns the #1 seed and a bye, 10+ wins gets in, 9 wins is a coin flip. Each playoff game is decided by your team rating against a tougher opponent every round. Season stats are simulated from each player's real per-season averages over 17 games. Team rating weights the QB 1.5×, the defender 1.2×, the TE 0.8× and everyone else 1×. Pro Bowls, AP first-team All-Pros and MVP/OPOY/DPOY awards won with that team in that decade set a floor: 2+ Pro Bowls = 87+, 5+ Pro Bowls or an All-Pro = 92+, 2+ All-Pros or an OPOY = 95+, an MVP or DPOY = 97+. Otherwise OVR comes from each player's per-season production, ranked against every team's starters in the same role (defenders split into pass rushers, off-ball linebackers and DBs) in the same decade, so backups land below 70. Short track records are capped: 1 season of 8+ games tops out at 84, 2 at 89, 3 at 93. Ratings and honors are hidden during the draft and shown here.</p>
  </div>
@@ -274,7 +279,7 @@ body.blind .row .st{visibility:hidden}
   <div class="ctrl"><input id="q" type="search" placeholder="Search" autocomplete="off">
    <div class="chips" id="chips"></div></div>
  </div>
- <div class="note">Per-season averages with this team · seasons of 8+ games · NFL data</div>
+ <div class="note"><b style="color:#ffd2b0">Tap a player to draft him.</b> Stats are per-season averages with this team.</div>
  <div class="list" id="list"></div>
 </div>
 <div class="hist" id="hist" hidden role="dialog" aria-modal="true" aria-labelledby="histT">
@@ -311,6 +316,17 @@ body.blind .row .st{visibility:hidden}
   <div class="mlist" id="mlist"></div>
  </div>
 </div>
+<div class="cf" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="cfb" style="max-width:380px;text-align:left">
+ <b class="cond" id="helpT" style="display:block;text-align:center">HOW TO PLAY</b>
+ <ol class="steps">
+  <li><b>Spin</b> to get a random team and decade.</li>
+  <li><b>Draft one player</b> from that roster. You need a QB, RB, 2 WRs, a TE and a defender.</li>
+  <li>Don't like the spin? You get <b>one team reroll and one decade reroll</b> per draft.</li>
+  <li>After 6 picks your team plays a <b>17-game season and playoffs</b>. Better players, better record. Can you go 17-0?</li>
+ </ol>
+ <p style="margin:0 0 14px;color:var(--dim);font-size:13.5px">Tap <b style="color:var(--org)">Game Mode</b> for the Daily challenge, Dynasty, 1v1 and more.</p>
+ <button class="ab go cond" id="helpOk" style="width:100%">LET'S PLAY</button>
+</div></div>
 <div class="toast" id="toast"></div>
 <div class="cf" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cfT"><div class="cfb"><b id="cfT" class="cond">Start over?</b><p>Your picks from this draft will be lost.</p><div class="cfa"><button class="ab" id="cfNo">Keep drafting</button><button class="ab go cond" id="cfYes">Start over</button></div></div></div>
 <div class="conf" id="conf"></div>
@@ -543,10 +559,9 @@ function drawField(popId){
 }
 function drawTop(){
  const MM=MODES[MODE],extra=MM.cap?` · $${S.budget}M LEFT`:S.lockT?` · ${S.lockT}`:S.lockE?` · ${eraL(S.lockE)}`:"";
- $("round").textContent=S.repl?`YEAR ${DYN.year+1} OFFSEASON · REPLACE ${S.repl.n.split(" ").slice(-1)[0].toUpperCase()}`:`ROUND ${Math.min(S.round+1,6)} / 6 · ${VS?(MODES[VS.m].label+" · "+(VS.kind==="cpu"?"VS CPU":VS.kind==="online"?"VS "+(VS.opp.name||"OPPONENT").toUpperCase():"1V1")):MM.label+(MM.daily?" #"+dailyNo():"")+extra}`;
+ $("round").textContent=S.repl?`YEAR ${DYN.year+1} OFFSEASON · REPLACE ${S.repl.n.split(" ").slice(-1)[0].toUpperCase()}`:`ROUND ${Math.min(S.round+1,6)} / 6 · ${VS?(MODES[VS.m].label+" · "+(VS.kind==="cpu"?"VS CPU":VS.kind==="online"?"VS "+(VS.opp.name||"OPPONENT").toUpperCase():"1V1")):(S.round===0&&!S.cur&&!S.busy?"":MM.label+(MM.daily?" #"+dailyNo():"")+extra)}`.replace(/ · $/,"");
  drawOpps();$("modes").hidden=!!VS||!(S.round===0&&!S.cur&&!S.busy);
- for(const b of $("modes").querySelectorAll("[data-m]"))b.setAttribute("aria-checked",b.dataset.m===MODE);
- const ex=EXTRA.includes(MODE);$("mBtn").setAttribute("aria-checked",ex);$("mBtnB").textContent=ex?MM.label:"MODES";$("mBtnS").textContent=ex?"Change":"8 more";
+ $("modeName").textContent=MM.label;
  document.body.classList.toggle("blind",!!MM.blind&&!VS);
  $("prog").innerHTML=SLOTS.map((_,i)=>`<i class="${i<=S.round?"on":""}"></i>`).join("");
  $("rr").hidden=!S.cur;
@@ -600,7 +615,7 @@ function cols(p){const s=p.s,g=grp(p.p);
 }
 const ORD={QB:0,RB:1,WR:2,TE:3,DEF:4};
 function drawList(){
- if(!S.cur)return;
+ if(!S.cur)return;$("list").dataset.k=S.cur;
  const[t,e]=S.cur.split("|");
  $("shT").textContent=`${t} • ${eraL(e)}`;
  $("chips").innerHTML=CH.map(c=>`<button class="chip${S.filter===c?" on":""}" data-c="${c}">${c}</button>`).join("");
@@ -619,7 +634,8 @@ $("chips").onclick=ev=>{const b=ev.target.closest(".chip");if(!b)return;S.filter
 $("q").oninput=ev=>{S.q=ev.target.value;drawList()};
 $("list").onclick=ev=>{
  const b=ev.target.closest(".row");if(!b||b.disabled||!S.cur)return;
- const p=DB[S.cur][+b.dataset.i];const sl=openSlot(grp(p.p));if(!sl)return;
+ if(S.busy||!$("sheet").classList.contains("show"))return;
+ const p=DB[S.cur][+b.dataset.i];if(!p||!elig(p))return;const sl=openSlot(grp(p.p));if(!sl)return;
  S.pick[sl.id]=p;S.round++;
  if(!VS){const[ct,ce]=S.cur.split("|"),MM=MODES[MODE];if(MM.lock==="t"&&!S.lockT)S.lockT=ct;if(MM.lock==="e"&&!S.lockE)S.lockE=ce;if(MM.cap)S.budget-=COST(p.o);if(MM.daily)dailySave()}
 if(VS&&VS.kind==="online")sendPicks();S.cur=null;hideSheet();
@@ -864,13 +880,16 @@ function dynReplace(id){const old=S.pick[id];S.repl={id,n:old.n};delete S.pick[i
  $("hint").textContent=`Spin for a new ${id.replace(/\d/,"")} to replace ${old.n}.`;window.scrollTo(0,0);drawTop();drawField()}
 // --- mode picker
 function modeStatus(m){if(m==="daily"){const g=LS.get("ff17ddone",null);return g&&g.d===todayStr()?[`Done today: ${g.w}-${17-g.w} · next in ${untilTomorrow()}`,1]:[`Daily #${dailyNo()} is ready`,0]}
- const b=LS.get("ff17best_"+m,null);return[b?"Best: "+fmtBest(b,m):"Not played yet",0]}
-function openMp(){$("mlist").innerHTML=EXTRA.map(m=>{const[st,dn]=modeStatus(m);return`<button class="mcard" data-mm="${m}" aria-pressed="${m===MODE}"><b>${MODES[m].label}</b><span>${MODES[m].desc}</span><i class="${dn?"dn":""}">${st}</i></button>`}).join("")+
-  `<button class="mcard" data-mm="classic" aria-pressed="${MODE==="classic"}"><b>BACK TO CLASSIC</b><span>The normal game: any team, any decade.</span></button>`;
- for(const b of $("mlist").children)b.onclick=()=>{MODE=b.dataset.mm;try{localStorage.setItem("ff17mode",MODE)}catch(e){}closeMp();start()};
+ const b=LS.get(m==="classic"?"ff17best":"ff17best_"+m,null);return[b?"Best: "+fmtBest(b,m):"Not played yet",0]}
+const PDESC={classic:"The original. Any team, any decade from the 80s to today.",modern:"Only the 2000s, 2010s and 2020s."};
+function openMp(){const card=m=>{const[st,dn]=modeStatus(m);return`<button class="mcard" data-mm="${m}" aria-pressed="${m===MODE}"><b>${MODES[m].label}${m===MODE?'<span class="on">PLAYING</span>':""}</b><span>${PDESC[m]||MODES[m].desc}</span><i class="${dn?"dn":""}">${st}</i></button>`};
+ $("mlist").innerHTML=`<div class="mgrp">STANDARD</div>`+["classic","modern"].map(card).join("")+`<div class="mgrp">CHALLENGES</div>`+EXTRA.map(card).join("")+
+  `<div class="mgrp">HEAD TO HEAD</div><button class="mcard vs" id="mpVs"><b>1V1</b><span>Play a random person online, a friend with a room code, or the CPU.</span></button>`;
+ $("mpVs").onclick=()=>{closeMp();if(VS)return;if($("app").classList.contains("done"))start();openVsp()};
+ for(const b of $("mlist").querySelectorAll("[data-mm]"))b.onclick=()=>{MODE=b.dataset.mm;try{localStorage.setItem("ff17mode",MODE)}catch(e){}closeMp();start()};
  $("mp").hidden=false;document.body.style.overflow="hidden";$("mpClose").focus()}
 function closeMp(){$("mp").hidden=true;document.body.style.overflow=""}
-$("mBtn").onclick=()=>{if(S.round>0||S.cur||S.busy)return;openMp()};$("mpClose").onclick=closeMp;
+$("modeBtn").onclick=()=>{if(S.round>0||S.cur||S.busy)return;openMp()};$("mpClose").onclick=closeMp;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mp").hidden)closeMp()});
 // ---------- 1v1 ----------
 const cleanName=s=>(s||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12);
@@ -896,7 +915,7 @@ function vsBoard(title,me,them,res,meIsA){
  return`<div class="vsbox"><div class="vshd">${esc(title)}</div><div class="vssb"><div class="nm2">${esc(me.name)}<small>${me.r.toFixed(1)} rtg</small></div><div></div><div class="nm2">${esc(them.name)}<small>${them.r.toFixed(1)} rtg</small></div>
  <div class="pts">${my}</div><div class="pts" style="color:var(--org)">–</div><div class="pts">${th}</div></div><div class="vsban ${won?"w":"l"}">${won?"YOU WIN":"YOU LOSE"}</div></div>`}
 function showVs(html){$("vsres").innerHTML=html;$("app").classList.add("done","vs");window.scrollTo(0,0)}
-function vsButtons(primaryLabel,primary){return`<div class="vsact"><button class="pri" id="vsAgain">${primaryLabel}</button><button id="vsSolo">Back to solo</button></div>`}
+function vsButtons(primaryLabel,primary){return`<div class="vsact"><button class="pri" id="vsAgain">${primaryLabel}</button><button id="vsSolo">Back to my game</button></div>`}
 function wireVsButtons(primary){$("vsAgain").onclick=primary;$("vsSolo").onclick=()=>{leaveRoom();VS=null;try{const m=localStorage.getItem("ff17mode");if(MODES[m])MODE=m}catch(e){}start()}}
 function finishVs(r){
  const mine=VORDER.map(id=>asPick(id,S.pick[id])),meObj={name:"You",r};
@@ -988,7 +1007,6 @@ function closeVsp(){if(!$("vsWait").hidden)cancelWait();$("vsp").hidden=true;doc
 function renderVsp(){for(const b of $("vsEra").children){b.setAttribute("aria-pressed",b.dataset.m===vsM);b.onclick=()=>{vsM=b.dataset.m;renderVsp()}}
  try{$("vsName").value=$("vsName").value||localStorage.getItem("ff17name")||""}catch(e){}
  const r=vsRec();$("vsRec").textContent=`Your 1v1 record: online ${r.ow||0}-${r.ol||0} · vs CPU ${r.cw||0}-${r.cl||0}`}
-$("vsBtn").onclick=()=>{if(S.round>0||S.cur||S.busy)return;openVsp()};
 $("vsClose").onclick=closeVsp;
 $("vsName").onchange=()=>{try{localStorage.setItem("ff17name",cleanName($("vsName").value))}catch(e){}};
 $("vsCpu").onclick=()=>startVs("cpu");
@@ -1004,12 +1022,15 @@ function start(){if(VS)MODE=VS.m;fresh();DYN={year:0,seasons:[]};G=null;$("app")
  if(MODES[MODE].daily&&!VS){if(dailyShowDone())return;dailyRestore()}
  drawTop();drawField();showBest()}
 $("again").onclick=start;
+function openHelp(){$("help").hidden=false;$("helpOk").focus()}
+$("helpBtn").onclick=openHelp;$("helpOk").onclick=()=>{$("help").hidden=true;LS.set("ff17seen",1)};
+$("chgMode").onclick=openMp;
 let _rz;addEventListener("resize",()=>{clearTimeout(_rz);_rz=setTimeout(()=>{if(!$("app").classList.contains("done"))drawField()},120)});
 $("restart").onclick=()=>{if(MODES[MODE].daily&&!VS&&!$("app").classList.contains("done")){toast("Daily picks are locked in");return}if(S.round>0&&S.round<6&&!S.busy){$("confirm").hidden=false;$("cfNo").focus()}else start()};
 $("cfNo").onclick=()=>{$("confirm").hidden=true};
-for(const b of $("modes").querySelectorAll("[data-m]"))b.onclick=()=>{if(S.round>0||S.cur||S.busy)return;MODE=b.dataset.m;try{localStorage.setItem("ff17mode",MODE)}catch(e){}drawTop();showBest()};
 $("cfYes").onclick=()=>{$("confirm").hidden=true;start()};
 start();
+if(!LS.get("ff17seen",0)&&!/^#/.test(location.hash))openHelp();
 if(/^#[A-Z0-9]{4}$/i.test(location.hash))openVsp(location.hash.slice(1).toUpperCase());
 }
 </script>
