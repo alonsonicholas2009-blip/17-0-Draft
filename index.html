@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>17-0 Draft</title>
+<meta name="theme-color" content="#05080f">
+<meta name="description" content="Spin a team and a decade, draft 6 NFL legends, and try to go 17-0.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="17-0 Draft">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,800&family=Saira:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sh{padding:0 12px 6px;flex:none}
 .shrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .shrr{display:flex;gap:6px;flex:none}.shrr button{height:38px;padding:0 10px;border-radius:10px;font-size:15px;display:flex;align-items:center;gap:5px;font-family:"Saira Condensed",sans-serif;font-weight:800;font-style:italic}
-.shrr .t{background:var(--org)}.shrr .e{background:var(--gold);color:#2b1e00}.shrr button:disabled{opacity:.3}
+@media(max-width:440px){.shrr .nw{display:none}}.shrr b{font-weight:700;font-size:13px;opacity:.85}.shrr .t{background:var(--org)}.shrr .e{background:var(--gold);color:#2b1e00}.shrr button:disabled{opacity:.3}
 .sh h2{margin:0;font-size:24px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctrl{display:flex;gap:6px;align-items:center}
 .ctrl input{flex:1 1 70px;width:70px;height:40px;padding:0 10px!important;border-radius:10px;border:1.5px solid var(--line);background:#070c17;color:var(--ink);padding:0 12px;font:16px Saira,system-ui,sans-serif}
@@ -213,11 +222,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .dynrow small{display:block;color:var(--dim);font-size:12px}.dynrow .up{color:#3ddc84;font-weight:800}.dynrow .dn{color:#ff8a8a;font-weight:800}
 .dynrow button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--blue);color:#8fb8ff;font-weight:700}
 body.blind .row .st{visibility:hidden}
-#help b{font-size:inherit}#help #helpT{font-size:28px}.steps{margin:12px 0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.35}.steps b{color:#fff}
+#help b,#inst b{font-size:inherit}#inst #instT{font-size:26px}#help #helpT{font-size:28px}.steps{margin:12px 0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.35}.steps b{color:#fff}
 details.how{margin:18px 0 6px;font-size:13px;color:var(--dim);line-height:1.45}
 details.how summary{cursor:pointer;font-weight:700;color:#8fb8ff;list-style:none;text-align:center;padding:8px}
 details.how summary::-webkit-details-marker{display:none}
 details.how p{margin:8px 0}details.how b{color:#c8d1e4}
+.lbl{display:grid;gap:6px;margin-top:10px}
+.lbr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#0c1324;border:1px solid var(--line)}
+.lbr.me{border-color:var(--org);background:#2a1606}.lbr .rk{font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:20px;color:var(--dim)}
+.lbr.g1 .rk{color:#ffd54a}.lbr.g2 .rk{color:#cfd8e6}.lbr.g3 .rk{color:#e0a46a}
+.lbr .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .nm small{display:block;color:var(--dim);font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.lbr .sc{font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px;color:var(--org);text-align:right}
+.lbme{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim);margin-top:4px}.lbme .vsin{height:40px;flex:1}.lbme button{height:40px;padding:0 14px;border-radius:10px;background:var(--blue);font-weight:700;color:#fff}
+.lbempty{text-align:center;color:var(--dim);padding:26px 10px;font-size:14px}
+.postbox{margin-top:12px;padding:12px;border-radius:14px;border:1.5px dashed var(--blue);background:#0b1426;text-align:left}
+.postbox p{margin:0 0 8px;font-size:13.5px;color:#c8d1e4}.postbox .vsrow .vsin{height:42px}
+.streak{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:#3a1a05;color:#ffb36b;font-weight:800;font-size:14px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:#1c2a46;border:1px solid var(--blue);padding:10px 16px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:40}
 .toast.show{transform:translate(-50%,0)}
 .how{font-size:13px;color:var(--dim);margin-top:16px;line-height:1.5}
@@ -226,7 +246,7 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:350px){.mlab{display:none}.iconbtn.lb span{display:none}.iconbtn.lb{width:42px;padding:0;justify-content:center}}
-@media(max-width:380px){.st{grid-template-columns:repeat(4,40px)}.st div{font-size:13px}.win span{font-size:34px}.shrr b{display:none}}
+@media(max-width:380px){.st{grid-template-columns:repeat(4,40px)}.st div{font-size:13px}.win span{font-size:34px}}
 @media(max-height:700px){.win{height:56px}.win span{font-size:32px}.reel h3{font-size:13px}.slot svg{width:50px;height:45px}.slot .lab{font-size:15px}.spinbtn{height:52px;font-size:30px}#hint{display:none}.hint{margin-top:2px}.field{min-height:200px}}
 </style>
 </head>
@@ -247,8 +267,8 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
    <div class="reel e"><h3 class="cond">ERA</h3><div class="win" id="we"><span class="cond">?</span><small></small></div></div>
   </div>
   <div class="rr" id="rr" hidden>
-   <button class="rbtn t cond" id="rrT"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg>TEAM <b id="rrTn">1 left</b></button>
-   <button class="rbtn e cond" id="rrE"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg>ERA <b id="rrEn">1 left</b></button>
+   <button class="rbtn t cond" id="rrT"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg>NEW TEAM <b id="rrTn">1 left</b></button>
+   <button class="rbtn e cond" id="rrE"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg>NEW ERA <b id="rrEn">1 left</b></button>
   </div>
   <div class="field" id="field">
    <div class="los"></div><div class="fb"></div>
@@ -269,6 +289,7 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
   <div class="po" id="po"></div>
   <div class="lineup" id="lineup"></div>
   <div class="ss" id="ss"></div>
+  <div id="dailyBox"></div>
   <div class="acts"><button class="ab cond" id="share">SHARE RESULTS</button><button class="ab go cond" id="again">DRAFT AGAIN</button></div>
   <div class="acts" style="margin-top:10px;grid-template-columns:1fr"><button class="ab cond" id="chgMode" style="border-color:var(--line)">CHANGE GAME MODE</button></div>
   <button class="hlink" id="histBtn2">View past games</button>
@@ -284,7 +305,7 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
 <div class="sheet" id="sheet" aria-label="Player pool">
  <button class="grab" id="grab" aria-label="Show or hide players"><svg width="34" height="14" viewBox="0 0 34 14"><path d="M4 4l13 7 13-7" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round"/></svg></button>
  <div class="sh">
-  <div class="shrow"><h2 class="cond" id="shT">—</h2><div class="shrr"><button class="t" id="srT" aria-label="Reroll team"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg>TEAM<b id="srTn">1</b></button><button class="e" id="srE" aria-label="Reroll era"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg>ERA<b id="srEn">1</b></button></div></div>
+  <div class="shrow"><h2 class="cond" id="shT">—</h2><div class="shrr"><button class="t" id="srT" aria-label="Reroll team"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg><span class="nw">NEW </span>TEAM<b id="srTn">1</b></button><button class="e" id="srE" aria-label="Reroll era"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg><span class="nw">NEW </span>ERA<b id="srEn">1</b></button></div></div>
   <div class="ctrl"><input id="q" type="search" placeholder="Search" autocomplete="off">
    <div class="chips" id="chips"></div></div>
  </div>
@@ -299,6 +320,7 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
   <div id="hrec"></div>
   <div class="hlist" id="hlist"></div>
   <div class="hfoot" id="hfoot"></div>
+  <button class="hlink" id="bkBtn" style="display:block;margin:14px auto 0">Back up or restore my history</button>
  </div>
 </div>
 <div class="hist" id="vsp" hidden role="dialog" aria-modal="true" aria-labelledby="vsT">
@@ -309,9 +331,9 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
   <label class="vsl" for="vsName">Your name (optional)</label>
   <input id="vsName" class="vsin" maxlength="12" autocomplete="off" placeholder="Player">
   <div id="vsMain">
-  <button class="vsgo" id="vsFind">Find a match<small>Get paired with a random player online. You each spin your own teams and draft live.</small></button>
+  <button class="vsgo" id="vsFind">Find a match<small>Ranked: you get paired with someone near your rating. You each spin your own teams and draft live.</small></button>
   <p class="vsl" style="margin-top:18px">Play a friend</p>
-  <button class="vsgo alt" id="vsCreate" style="margin-top:0">Create a room<small>You get a 4-letter code to send them.</small></button>
+  <button class="vsgo alt" id="vsCreate" style="margin-top:0">Create a room<small>You get a 4-letter code to send them. Rematch as many times as you want; the room keeps the series score.</small></button>
   <div class="vsrow" style="margin-top:10px"><input id="vsCode" class="vsin" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Got a code? Enter it"><button class="vsplay" id="vsJoin">Join</button></div>
   <p class="vserr" id="vsErr" role="alert"></p>
   <p class="vsl" style="margin-top:8px">Practice</p>
@@ -319,6 +341,7 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
   </div>
   <div id="vsWait" hidden><div class="vsbox"><div class="vshd" id="vsWaitT">LOOKING FOR AN OPPONENT</div><div class="vsdots"><i></i><i></i><i></i></div><div class="vscode" id="vsRoomCode" hidden></div><p class="vsl" id="vsWaitS" style="text-align:center"></p></div><div class="vsact" style="grid-template-columns:1fr"><button id="vsCancel">Cancel</button></div></div>
   <div class="vsrec" id="vsRec"></div>
+  <button class="hlink" id="vsLb" style="display:block;margin:12px auto 0">See the ranked leaderboard</button>
  </div>
 </div>
 <div class="hist" id="mp" hidden role="dialog" aria-modal="true" aria-labelledby="mpT">
@@ -337,6 +360,33 @@ details.how p{margin:8px 0}details.how b{color:#c8d1e4}
  </ol>
  <p style="margin:0 0 14px;color:var(--dim);font-size:13.5px">Tap <b style="color:var(--org)">Game Mode</b> for the Daily challenge, Dynasty, 1v1 and more.</p>
  <button class="ab go cond" id="helpOk" style="width:100%">LET'S PLAY</button>
+</div></div>
+<div class="cf" id="bk" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="cfb" style="max-width:400px;text-align:left">
+ <b class="cond" id="bkT" style="display:block;text-align:center">BACK UP &amp; RESTORE</b>
+ <p class="vsl" style="margin-top:8px">Your backup code has every game, best and streak. Save it somewhere safe, like your notes app.</p>
+ <textarea id="bkOut" class="vsin" readonly style="height:84px;padding:10px;font:12px ui-monospace,Menlo,monospace;resize:none"></textarea>
+ <button class="vsgo" id="bkCopy" style="text-align:center;font-size:20px">Copy my backup code</button>
+ <p class="vsl" style="margin-top:16px">Restore on this device: paste a code</p>
+ <textarea id="bkIn" class="vsin" style="height:70px;padding:10px;font:12px ui-monospace,Menlo,monospace;resize:none" placeholder="Paste a backup code"></textarea>
+ <p class="vserr" id="bkErr" role="alert"></p>
+ <div class="vsact"><button class="pri" id="bkGo">Restore</button><button id="bkClose">Close</button></div>
+</div></div>
+<div class="hist" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT">
+ <div class="hwrap">
+  <div class="hhead"><h2 class="cond" id="lbT">LEADERBOARDS</h2><button class="iconbtn" id="lbClose" aria-label="Close leaderboards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hf" id="lbTabs"><button data-k="daily">Daily</button><button data-k="gauntlet">Gauntlet</button><button data-k="dynasty">Dynasty</button><button data-k="ranked">1v1</button></div>
+  <div class="lbme" id="lbMe"></div>
+  <div class="lbl" id="lbList"></div>
+ </div>
+</div>
+<div class="cf" id="inst" hidden role="dialog" aria-modal="true" aria-labelledby="instT"><div class="cfb" style="max-width:360px;text-align:left">
+ <b class="cond" id="instT" style="display:block;text-align:center">ADD TO HOME SCREEN</b>
+ <ol class="steps">
+  <li>In Safari, tap the <b>Share</b> button <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8fb8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg> at the bottom of the screen.</li>
+  <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+  <li>Tap <b>Add</b>. 17-0 Draft now opens full screen from your home screen.</li>
+ </ol>
+ <button class="ab go cond" id="instOk" style="width:100%">GOT IT</button>
 </div></div>
 <div class="toast" id="toast"></div>
 <div class="cf" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="cfT"><div class="cfb"><b id="cfT" class="cond">Start over?</b><p>Your picks from this draft will be lost.</p><div class="cfa"><button class="ab" id="cfNo">Keep drafting</button><button class="ab go cond" id="cfYes">Start over</button></div></div></div>
@@ -580,7 +630,7 @@ function drawTop(){
  $("rrT").disabled=!k||S.rt<1||S.busy||!altKeys("t").length;
  $("rrE").disabled=!k||S.re<1||S.busy||!altKeys("e").length;
  $("rrTn").textContent=S.rt+" left";$("rrEn").textContent=S.re+" left";
- $("srT").disabled=$("rrT").disabled;$("srE").disabled=$("rrE").disabled;$("srTn").textContent=" "+S.rt;$("srEn").textContent=" "+S.re;
+ $("srT").disabled=$("rrT").disabled;$("srE").disabled=$("rrE").disabled;$("srTn").textContent=` (${S.rt})`;$("srEn").textContent=` (${S.re})`;
  $("spinwrap").hidden=!!S.cur;
  $("spin").disabled=S.busy;
 }
@@ -835,12 +885,19 @@ function dailySave(){const pk={};for(const id in S.pick){const p=S.pick[id];pk[i
 function dailyRestore(){const g=LS.get("ff17dprog",null);if(!g||g.d!==todayStr())return;
  for(const id in g.pk){const[k,n]=g.pk[id],p=DB[k]&&DB[k].find(x=>x.n===n);if(p){S.pick[id]=p;S.round++}}S.rt=g.rt;S.re=g.re;
  if(S.round)$("hint").textContent=`Today's draft is saved. ${6-S.round} spot${6-S.round>1?"s":""} left.`}
-function dailyDone(wins,picks,post){LS.set("ff17ddone",{d:todayStr(),w:wins,txt:last,picks,line:postLine(post,wins),no:dailyNo()});try{localStorage.removeItem("ff17dprog")}catch(e){}}
+const dayStr=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function streakNow(){const s=LS.get("ff17streak",{last:"",cur:0,best:0});return s.last===todayStr()||s.last===dayStr(-1)?s:{...s,cur:0}}
+function streakBump(){const s=LS.get("ff17streak",{last:"",cur:0,best:0});if(s.last===todayStr())return s;s.cur=s.last===dayStr(-1)?s.cur+1:1;s.last=todayStr();s.best=Math.max(s.best,s.cur);LS.set("ff17streak",s);return s}
+const depth=(post,wins)=>post.champ?6:post.seed?(post.bye?2:1)+post.games.filter(g=>g.won).length:0;
+function dailyDone(wins,picks,post){const s=streakBump(),sc=wins*10+depth(post,wins);last+=`\n🔥 ${s.cur}-day streak`;
+ LS.set("ff17ddone",{d:todayStr(),w:wins,txt:last,picks,line:postLine(post,wins),no:dailyNo(),sc});try{localStorage.removeItem("ff17dprog")}catch(e){}
+ $("dailyBox").innerHTML=`<div style="text-align:center"><span class="streak">🔥 ${s.cur}-day Daily streak${s.best>s.cur?` · best ${s.best}`:""}</span></div><div id="lbPost"></div><button class="hlink" id="dLb2" style="display:block;margin:10px auto 0">See today's leaderboard</button>`;
+ $("dLb2").onclick=()=>openLb("daily");postScore("daily",sc,wins,{line:postLine(post,wins)})}
 function untilTomorrow(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),m=Math.max(1,Math.round((t-n)/6e4));return`${Math.floor(m/60)}h ${m%60}m`}
 function dailyShowDone(){const g=LS.get("ff17ddone",null);if(!g||g.d!==todayStr())return false;
- showVs(`<div class="vsbox"><div class="vshd">DAILY #${g.no} · DONE FOR TODAY</div><div class="rec cond" style="justify-content:center">${g.w}<i> – </i>${17-g.w}</div><div class="vsban p">${esc(g.line)}</div><p class="vsl" style="text-align:center">Next Daily in ${untilTomorrow()}</p></div>
-  <div class="vsact"><button class="pri" id="dCopy">Share result</button><button id="dOther">Change game mode</button></div><h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(g.picks)}</div>`);
- $("dCopy").onclick=async()=>{try{await navigator.clipboard.writeText(g.txt);toast("Result copied")}catch(e){toast("Couldn't copy here")}};$("dOther").onclick=openMp;return true}
+ showVs(`<div class="vsbox"><div class="vshd">DAILY #${g.no} · DONE FOR TODAY</div><div class="rec cond" style="justify-content:center">${g.w}<i> – </i>${17-g.w}</div><div class="vsban p">${esc(g.line)}</div><p class="vsl" style="text-align:center">Next Daily in ${untilTomorrow()}</p><div style="text-align:center"><span class="streak">🔥 ${streakNow().cur}-day streak</span></div><div id="lbPost"></div></div>
+  <div class="vsact"><button class="pri" id="dCopy">Share result</button><button id="dLb">Leaderboard</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="dOther">Change game mode</button></div><h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(g.picks)}</div>`);
+ $("dCopy").onclick=async()=>{try{await navigator.clipboard.writeText(g.txt);toast("Result copied")}catch(e){toast("Couldn't copy here")}};$("dOther").onclick=openMp;$("dLb").onclick=()=>openLb("daily");if(g.sc!=null&&LS.get("ff17dsub","")!==todayStr())postScore("daily",g.sc,g.w,{line:g.line});return true}
 // --- Gauntlet
 let G=null;
 function gauntletStart(r){const t=Object.keys(TEAMS);G={r,picks:curPicks(),games:[],over:false,used:[]};gauntletRender()}
@@ -853,10 +910,10 @@ function gauntletRender(){const n=G.games.filter(g=>g.won).length;
  showVs(`<div class="vsbox"><div class="vshd">GAUNTLET · ${G.r.toFixed(1)} RTG</div><div class="bigstreak">${n}</div><div class="vshd" style="margin:0">${G.over?"STRAIGHT WINS · FINAL":"STRAIGHT WINS"}</div>`+
   (G.over?`<p class="vsl" style="text-align:center">${G.nb?"New personal best!":best?"Best: "+best.w+" straight":""}</p>`:`<p class="vsl" style="text-align:center">Next up: about a ${(81+G.games.length*1.5).toFixed(0)}-rated team. One loss ends it.</p>`)+
   `<div class="gl">${G.games.map((g,i)=>`<div><small>G${i+1}</small><span>${esc(g.opp)} <small>(${g.o.toFixed(0)})</small></span><span class="${g.won?"W":"L"}">${g.won?"W":"L"} ${g.us}-${g.them}</span></div>`).reverse().join("")}</div></div>`+
-  (G.over?`<div class="vsact"><button class="pri" id="gAgain">Draft again</button><button id="gShare">Share</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="gOther">Change game mode</button></div>`
+  (G.over?`<div id="lbPost"></div><div class="vsact"><button class="pri" id="gAgain">Draft again</button><button id="gShare">Share</button></div><div class="vsact"><button id="gLb">Leaderboard</button><button id="gOther">Change game mode</button></div>`
    :`<div class="vsact"><button class="pri" id="gNext">Play game ${G.games.length+1}</button><button id="gSim">Sim to the end</button></div>`)+
   `<h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(G.picks)}</div>`);
- if(G.over){$("gAgain").onclick=start;$("gOther").onclick=openMp;$("gShare").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Copied")}catch(e){toast("Couldn't copy here")}}}
+ if(G.over){$("gAgain").onclick=start;$("gLb").onclick=()=>openLb("gauntlet");if(!G.posted){G.posted=1;if(n>0)postScore("gauntlet",Math.min(n,1000),Math.min(n,51),{r:+G.r.toFixed(1)})}$("gOther").onclick=openMp;$("gShare").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Copied")}catch(e){toast("Couldn't copy here")}}}
  else{$("gNext").onclick=()=>{gauntletPlay();gauntletRender()};$("gSim").onclick=()=>{let k=0;while(!G.over&&k++<200)gauntletPlay();gauntletRender()}}}
 // --- Dynasty
 let DYN={year:0,seasons:[]};
@@ -872,10 +929,10 @@ function dynRender(){const done=DYN.year>=3,rings=RINGS(DYN),tw=DYN.seasons.redu
  if(done)head=`<div class="bigstreak">${rings}×</div><div class="vshd" style="margin:0">${rings===3?"THREE-PEAT":rings===2?"DYNASTY":rings===1?"CHAMPIONS":"NO RINGS"}</div><p class="vsl" style="text-align:center">${tw}-${51-tw} over 3 seasons${DYN.nb?" · New personal best!":""}</p>`;
  showVs(`<div class="vsbox"><div class="vshd">DYNASTY · ${done?"FINAL":"YEAR "+DYN.year}</div>${head}`+
   DYN.seasons.map((s,i)=>`<div class="dynrow"><b>Y${i+1}</b><span>${s.w}-${17-s.w}<small>${esc(postLine(s.post,s.w))}</small></span><span>${s.post.champ?"🏆":""}</span></div>`).join("")+`</div>`+
-  (done?`<div class="vsact"><button class="pri" id="dyAgain">New dynasty</button><button id="dyShare">Share</button></div><div class="vsact" style="grid-template-columns:1fr"><button id="dyOther">Change game mode</button></div>`
+  (done?`<div id="lbPost"></div><div class="vsact"><button class="pri" id="dyAgain">New dynasty</button><button id="dyShare">Share</button></div><div class="vsact"><button id="dyLb">Leaderboard</button><button id="dyOther">Change game mode</button></div>`
    :`<div class="vsact" style="grid-template-columns:1fr"><button class="pri" id="dyNext">Go to the Year ${DYN.year+1} offseason</button></div>`)+
   `<h3 class="vsh3">YEAR ${DYN.year} LINEUP</h3><div class="lineup">${lineupHTML(picks)}</div>`);
- if(done){$("dyAgain").onclick=start;$("dyOther").onclick=openMp;$("dyShare").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Copied")}catch(e){toast("Couldn't copy here")}}}
+ if(done){$("dyAgain").onclick=start;$("dyLb").onclick=()=>openLb("dynasty");if(!DYN.posted){DYN.posted=1;postScore("dynasty",rings*100+tw,tw,{rings})}$("dyOther").onclick=openMp;$("dyShare").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Copied")}catch(e){toast("Couldn't copy here")}}}
  else $("dyNext").onclick=dynOffseason}
 function dynOffseason(){
  for(const id of VORDER){const p=S.pick[id],d=Math.round(clamp(gauss()*1.8-.8-(p.o>=94?1:0),-6,4));S.pick[id]={...p,o:clamp(p.o+d,60,99),d}}
@@ -889,19 +946,60 @@ function dynOffRender(){
 function dynReplace(id){const old=S.pick[id];S.repl={id,n:old.n};delete S.pick[id];S.round=5;S.rt=1;S.re=1;S.cur=null;S.busy=false;
  $("app").classList.remove("done","vs");$("vsres").innerHTML="";hideSheet();setReel($("wt"),"?");setReel($("we"),"?");
  $("hint").textContent=`Spin for a new ${id.replace(/\d/,"")} to replace ${old.n}.`;window.scrollTo(0,0);drawTop();drawField()}
+// --- install as an app
+let installEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e});
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function canInstall(){return location.protocol==="https:"&&!isStandalone()&&(!!installEv||isIOS())}
+async function doInstall(){if(installEv){installEv.prompt();try{const c=await installEv.userChoice;if(c.outcome==="accepted")toast("Installed! Look for it on your home screen")}catch(e){}installEv=null}else{$("inst").hidden=false;$("instOk").focus()}}
+$("instOk").onclick=()=>{$("inst").hidden=true};
+if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 // --- mode picker
-function modeStatus(m){if(m==="daily"){const g=LS.get("ff17ddone",null);return g&&g.d===todayStr()?[`Done today: ${g.w}-${17-g.w} · next in ${untilTomorrow()}`,1]:[`Daily #${dailyNo()} is ready`,0]}
+function modeStatus(m){if(m==="daily"){const g=LS.get("ff17ddone",null);const s=streakNow(),st=s.cur?` · 🔥 ${s.cur}-day streak`:"";return g&&g.d===todayStr()?[`Done today: ${g.w}-${17-g.w}${st} · next in ${untilTomorrow()}`,1]:[`Daily #${dailyNo()} is ready${st?st+", keep it going!":""}`,0]}
  const b=LS.get(m==="classic"?"ff17best":"ff17best_"+m,null);return[b?"Best: "+fmtBest(b,m):"Not played yet",0]}
 const PDESC={classic:"The original. Any team, any decade from the 80s to today.",modern:"Only the 2000s, 2010s and 2020s."};
 function openMp(){const card=m=>{const[st,dn]=modeStatus(m);return`<button class="mcard" data-mm="${m}" aria-pressed="${m===MODE}"><b>${MODES[m].label}${m===MODE?'<span class="on">PLAYING</span>':""}</b><span>${PDESC[m]||MODES[m].desc}</span><i class="${dn?"dn":""}">${st}</i></button>`};
  $("mlist").innerHTML=`<div class="mgrp">STANDARD</div>`+["classic","modern"].map(card).join("")+`<div class="mgrp">CHALLENGES</div>`+EXTRA.map(card).join("")+
-  `<div class="mgrp">HEAD TO HEAD</div><button class="mcard vs" id="mpVs"><b>1V1</b><span>Play a random person online, a friend with a room code, or the CPU.</span></button>`;
+  `<div class="mgrp">HEAD TO HEAD</div><button class="mcard vs" id="mpVs"><b>1V1</b><span>Ranked matches online, a friend with a room code, or the CPU.</span><i>Your rating: ${LS.get("ff17elo",1000)}</i></button>`+
+  `<div class="mgrp">MORE</div><button class="mcard vs" id="mpLb"><b>LEADERBOARDS</b><span>Today's Daily, Gauntlet, Dynasty and 1v1 ranked.</span></button>`+(canInstall()?`<button class="mcard vs" id="mpInst"><b>GET THE APP</b><span>Add 17-0 Draft to your home screen. It opens full screen, like a real app.</span></button>`:"");
+ $("mpLb").onclick=()=>{closeMp();openLb()};if($("mpInst"))$("mpInst").onclick=()=>{closeMp();doInstall()};
  $("mpVs").onclick=()=>{closeMp();if(VS)return;if($("app").classList.contains("done"))start();openVsp()};
  for(const b of $("mlist").querySelectorAll("[data-mm]"))b.onclick=()=>{MODE=b.dataset.mm;try{localStorage.setItem("ff17mode",MODE)}catch(e){}closeMp();start()};
  $("mp").hidden=false;document.body.style.overflow="hidden";$("mpClose").focus()}
 function closeMp(){$("mp").hidden=true;document.body.style.overflow=""}
 $("modeBtn").onclick=()=>{if(S.round>0||S.cur||S.busy)return;openMp()};$("mpClose").onclick=closeMp;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mp").hidden)closeMp()});
+// ---------- leaderboards (Supabase tables: scores, ranked) ----------
+const PID=(()=>{let v=LS.get("ff17pid",null);if(!v){v=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));LS.set("ff17pid",v)}return v})();
+const myLbName=()=>LS.get("ff17name","");
+async function dbAdd(table,row){try{const c=await getSB();if(!c)return"off";const{error}=await c.from(table).insert(row);if(error){if(/duplicate|unique/i.test(error.message))return"dup";throw error}return"ok"}catch(e){console.warn("leaderboard",e);return"err"}}
+async function postScore(kind,score,w,extra){const box=$("lbPost");
+ const send=async()=>{const r=await dbAdd("scores",{kind,day:kind==="daily"?todayStr():"",pid:PID,name:myLbName(),score,w,extra});
+  if(r==="ok"||r==="dup"){if(kind==="daily")LS.set("ff17dsub",todayStr());if($("lbPost"))$("lbPost").innerHTML="";toast("Posted to the leaderboard")}
+  else if(r!=="off"&&$("lbPost")){$("lbPost").innerHTML=`<div class="postbox"><p>Couldn't reach the leaderboard. Check your internet.</p><button class="hlink" id="lbRetry">Try again</button></div>`;$("lbRetry").onclick=send}};
+ if(myLbName())return send();
+ if(!box)return;box.innerHTML=`<div class="postbox"><p>Add your name to post this on the leaderboard:</p><div class="vsrow"><input id="lbName" class="vsin" maxlength="12" autocomplete="off" placeholder="Your name"><button class="vsplay" id="lbGo">Post</button></div></div>`;
+ $("lbGo").onclick=()=>{const n=cleanName($("lbName").value);if(!n){$("lbName").focus();return}LS.set("ff17name",n);$("vsName").value=n;send()}}
+let lbK="daily";
+function openLb(k){lbK=k||lbK;$("lb").hidden=false;document.body.style.overflow="hidden";renderLb()}
+function closeLb(){$("lb").hidden=true;document.body.style.overflow=""}
+async function renderLb(){for(const b of $("lbTabs").children){b.setAttribute("aria-pressed",b.dataset.k===lbK);b.onclick=()=>{lbK=b.dataset.k;renderLb()}}
+ const nm=myLbName();$("lbMe").innerHTML=`<span>You:</span><input id="lbMeName" class="vsin" maxlength="12" value="${esc(nm)}" placeholder="Pick a name"><button id="lbMeSave">Save</button>`;
+ $("lbMeSave").onclick=()=>{const n=cleanName($("lbMeName").value);if(!n)return;LS.set("ff17name",n);$("vsName").value=n;toast("Saved. New scores will use this name")};
+ const L=$("lbList"),k=lbK;L.innerHTML=`<div class="lbempty">Loading…</div>`;
+ let rows=[];try{const c=await getSB();if(!c)throw new Error("off");
+  if(k==="ranked"){const{data,error}=await c.from("ranked").select("pid,name,elo,created_at").order("created_at",{ascending:false}).limit(1000);if(error)throw error;
+   const seen=new Set();rows=data.filter(r=>!seen.has(r.pid)&&seen.add(r.pid)).sort((a,b)=>b.elo-a.elo).slice(0,50)}
+  else{let q=c.from("scores").select("pid,name,score,w,extra,created_at").eq("kind",k);if(k==="daily")q=q.eq("day",todayStr());
+   const{data,error}=await q.order("score",{ascending:false}).order("created_at",{ascending:true}).limit(300);if(error)throw error;
+   const seen=new Set();rows=data.filter(r=>!seen.has(r.pid)&&seen.add(r.pid)).slice(0,50)}}
+ catch(e){if(lbK===k)L.innerHTML=`<div class="lbempty">${String(e.message||e)==="off"?"Leaderboards aren't switched on here.":/relation|does not exist|schema|not find/i.test(String(e.message))?"Leaderboards aren't set up yet.":"Couldn't load the leaderboard. Check your internet."}</div>`;return}
+ if(lbK!==k)return;
+ const fmt=r=>k==="daily"?[`${r.w}-${17-r.w}`,(r.extra&&r.extra.line)||""]:k==="gauntlet"?[`${r.score}`,"straight wins"+(r.extra&&r.extra.r?` · ${r.extra.r} team`:"")]:k==="dynasty"?[`${(r.extra&&r.extra.rings)||0}×`,`${r.w}-${51-r.w} over 3 years`]:[`${r.elo}`,"rating"];
+ const title=k==="daily"?`Daily #${dailyNo()} · resets at midnight`:k==="gauntlet"?"Longest win streaks, all time":k==="dynasty"?"Most titles in 3 years, all time":"Highest 1v1 rating";
+ L.innerHTML=`<p class="vsl" style="margin:0">${title}</p>`+(rows.length?rows.map((r,i)=>{const[a,b]=fmt(r);return`<div class="lbr${i<3?" g"+(i+1):""}${r.pid===PID?" me":""}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name||"Player")}${r.pid===PID?" (you)":""}<small>${esc(b)}</small></span><span class="sc">${a}</span></div>`}).join(""):`<div class="lbempty">No scores yet. Be the first!</div>`)}
+$("lbClose").onclick=closeLb;$("vsLb").onclick=()=>{closeVsp();openLb("ranked")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)closeLb()});
 // ---------- 1v1 ----------
 const cleanName=s=>(s||"").replace(/[^A-Za-z0-9]/g,"").slice(0,12);
 function teamRating(picks){let s=0,w=0;for(const p of picks){s+=p.o*W[p.slot];w+=W[p.slot]}return s/w}
@@ -940,57 +1038,79 @@ const SB_URL="https://eogzfqisesomnowdulqm.supabase.co",SB_KEY="sb_publishable__
 const MYID=(()=>{let v;try{v=sessionStorage.getItem("ff17id")}catch(e){}if(!v){v=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem("ff17id",v)}catch(e){}}return v})();
 let NET=null,ROOM=null,LOBBY=null;
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+let SBC=null;
+async function getSB(){if(window.__mockSB)return window.__mockSB;if(SBC)return SBC;if(!SB_URL)return null;
+ if(!window.supabase)await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");return SBC=window.supabase.createClient(SB_URL,SB_KEY)}
 async function getNet(){
  if(NET)return NET;if(window.__mockNet)return NET=window.__mockNet;if(!SB_URL)return null;
- if(!window.supabase)await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
- const sb=window.supabase.createClient(SB_URL,SB_KEY);
+ const sb=await getSB();
  return NET={channel(name,hd){const ch=sb.channel(name,{config:{presence:{key:MYID},broadcast:{self:false}}});
   ch.on("broadcast",{event:"m"},({payload})=>hd.onMsg(payload));
   ch.on("presence",{event:"sync"},()=>hd.onPresence(Object.values(ch.presenceState()).map(a=>a[0])));
   const ready=new Promise(res=>ch.subscribe(s=>{if(s==="SUBSCRIBED")res()}));
   return{async send(p){await ready;return ch.send({type:"broadcast",event:"m",payload:p})},async track(s){await ready;return ch.track(s)},leave(){try{sb.removeChannel(ch)}catch(e){}}}}}}
-const myName=()=>cleanName($("vsName").value)||"Player";
+const myName=()=>cleanName($("vsName").value)||LS.get("ff17name","")||"Player";
 function picksToPairs(picks){return picks.map(p=>{const k=p.t+"|"+p.e;return KEYS.indexOf(k).toString(36).padStart(2,"0")+DB[k].findIndex(x=>x.n===p.n).toString(36)}).join("")}
 function pairsToPicks(pr){const out=[];for(let i=0;i<pr.length/3;i++){const k=KEYS[parseInt(pr.slice(i*3,i*3+2),36)],p=k&&DB[k][parseInt(pr[i*3+2],36)];if(p)out.push(p)}return out}
 function waitUI(on,title,sub,code){$("vsMain").hidden=on;$("vsWait").hidden=!on;if(on){$("vsWaitT").textContent=title;$("vsWaitS").textContent=sub||"";$("vsRoomCode").hidden=!code;$("vsRoomCode").textContent=code||""}}
 function leaveRoom(){if(ROOM){ROOM.leave();ROOM=null}if(LOBBY){LOBBY.leave();LOBBY=null}}
 function cancelWait(){leaveRoom();waitUI(false)}
 async function needNet(){$("vsErr").textContent="";const n=await getNet().catch(()=>null);if(!n){$("vsErr").textContent=SB_URL?"Couldn't connect to online play. Check your internet and try again, or play vs CPU.":"Online play isn't switched on here. You can still play vs CPU.";return null}return n}
+const myElo=()=>LS.get("ff17elo",1000);
 async function findMatch(){
- const net=await needNet();if(!net)return;leaveRoom();waitUI(true,"LOOKING FOR AN OPPONENT",`${MODES[vsM].label} decades · keep this screen open`);
- const at=Date.now();let done=false;
+ const net=await needNet();if(!net)return;leaveRoom();waitUI(true,"FINDING A RANKED MATCH",`Your rating: ${myElo()} · ${MODES[vsM].label} decades · keep this screen open`);
+ const at=Date.now();let done=false,last=[];
+ const pair=()=>{if(done||LOBBY!==lob)return;const all=last.filter(p=>p&&p.id).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
+  if(all.length<2||all[0].id!==MYID)return;
+  const win=150+12*(Date.now()-at)/1000,o=all.slice(1).sort((a,b)=>Math.abs((a.elo||1000)-myElo())-Math.abs((b.elo||1000)-myElo()))[0];
+  if(Math.abs((o.elo||1000)-myElo())>win){$("vsWaitS").textContent=`Your rating: ${myElo()} · looking for someone close to your level…`;return}
+  done=true;clearInterval(tick);const room=MYID+o.id,seed=hashStr(room)%2e9;
+  lob.send({t:"match",to:o.id,room,seed,name:myName(),elo:myElo()}).then(()=>{lob.leave();if(LOBBY===lob)LOBBY=null});enterRoom(room,seed,vsM,true,o.name,{ranked:true,oppElo:o.elo||1000})};
  const lob=LOBBY=net.channel("ff17-lobby-"+DV+"-"+vsM,{
-  onMsg:m=>{if(done||m.t!=="match"||m.to!==MYID)return;done=true;lob.leave();LOBBY=null;enterRoom(m.room,m.seed,vsM,false,m.name)},
-  onPresence:list=>{if(done)return;const all=list.filter(p=>p&&p.id).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));
-   if(all.length<2||all[0].id!==MYID)return;const o=all[1];done=true;const room=MYID+o.id,seed=hashStr(room)%2e9;
-   lob.send({t:"match",to:o.id,room,seed,name:myName()}).then(()=>{lob.leave();LOBBY=null});enterRoom(room,seed,vsM,true,o.name)}});
- lob.track({id:MYID,at,name:myName()})}
+  onMsg:m=>{if(done||m.t!=="match"||m.to!==MYID)return;done=true;clearInterval(tick);lob.leave();LOBBY=null;enterRoom(m.room,m.seed,vsM,false,m.name,{ranked:true,oppElo:m.elo||1000})},
+  onPresence:list=>{last=list;pair()}});
+ const tick=setInterval(()=>{if(done||LOBBY!==lob){clearInterval(tick);return}pair()},2000);
+ lob.track({id:MYID,at,name:myName(),elo:myElo()})}
 async function createRoom(){
  const net=await needNet();if(!net)return;leaveRoom();
  const code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
  waitUI(true,"YOUR ROOM CODE","Tell your friend to tap 1V1 → Join and enter this code.",code);
  const seed=Math.floor(Math.random()*2e9),m=vsM;let started=false;
- ROOM=net.channel("ff17-room-"+DV+"-"+code,{onMsg:x=>{if(!started&&x.t==="hi"){started=true;ROOM.send({t:"start",seed,m,name:myName()});beginOnline(code,seed,m,true,x.name)}else roomMsg(x)},onPresence:roomPresence});
+ ROOM=net.channel("ff17-room-"+DV+"-"+code,{onMsg:x=>{if(!started&&x.t==="hi"){started=true;ROOM.send({t:"start",seed,m,name:myName()});beginOnline(code,seed,m,true,x.name,{series:code})}else if(!VS||VS.room===code)roomMsg(x)},onPresence:l=>{if(VS&&VS.room===code)roomPresence(l)}});
  ROOM.track({id:MYID,name:myName()})}
 async function joinRoom(){
  const code=$("vsCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)){$("vsErr").textContent="Room codes are 4 letters or numbers.";return}
  const net=await needNet();if(!net)return;leaveRoom();waitUI(true,"JOINING ROOM "+code,"Waiting for the host…");
  let started=false;
- ROOM=net.channel("ff17-room-"+DV+"-"+code,{onMsg:x=>{if(!started&&x.t==="start"){started=true;beginOnline(code,x.seed,x.m,false,x.name)}else roomMsg(x)},onPresence:roomPresence});
+ ROOM=net.channel("ff17-room-"+DV+"-"+code,{onMsg:x=>{if(!started&&x.t==="start"){started=true;beginOnline(code,x.seed,x.m,false,x.name,{series:code})}else if(!VS||VS.room===code)roomMsg(x)},onPresence:l=>{if(VS&&VS.room===code)roomPresence(l)}});
  await ROOM.track({id:MYID,name:myName()});
  const hello=()=>{if(!started&&ROOM){ROOM.send({t:"hi",name:myName()});setTimeout(hello,1500)}};hello();
  setTimeout(()=>{if(!started&&!$("vsWait").hidden)$("vsWaitS").textContent="No one's hosting that code yet. Check it, or keep waiting."},9000)}
-function enterRoom(room,seed,m,isA,oppName){
- ROOM=NET.channel("ff17-room-"+DV+"-"+room,{onMsg:roomMsg,onPresence:roomPresence});ROOM.track({id:MYID,name:myName()});beginOnline(room,seed,m,isA,oppName)}
-function beginOnline(room,seed,m,isA,oppName){
- VS={kind:"online",seed,m,room,isA,opp:{name:cleanName(oppName)||"Opponent"},oppPairs:"",oppDone:false,myDone:null,left:false,seen:false};
- waitUI(false);closeVsp();start();toast("Matched with "+VS.opp.name+"!")}
+function enterRoom(room,seed,m,isA,oppName,o){
+ ROOM=NET.channel("ff17-room-"+DV+"-"+room,{onMsg:x=>{if(VS&&VS.room===room)roomMsg(x)},onPresence:l=>{if(VS&&VS.room===room)roomPresence(l)}});ROOM.track({id:MYID,name:myName()});beginOnline(room,seed,m,isA,oppName,o)}
+function beginOnline(room,seed,m,isA,oppName,o){o=o||{};
+ VS={kind:"online",seed,m,room,isA,opp:{name:cleanName(oppName)||"Opponent"},oppPairs:"",oppDone:false,myDone:null,left:false,seen:!!o.seen,series:o.series||null,ranked:!!o.ranked,oppElo:o.oppElo||1000};
+ waitUI(false);closeVsp();start();toast(o.rematch?"Rematch! Spin when you're ready":"Matched with "+VS.opp.name+"!")}
+// --- rivalry rooms: rematch in the same room, series score kept per room
+const seriesKey=()=>"ff17series";
+function seriesGet(){return(LS.get(seriesKey(),{})[VS.series])||{me:0,them:0,opp:VS.opp.name}}
+function seriesAdd(won){const a=LS.get(seriesKey(),{}),s=a[VS.series]||{me:0,them:0};s[won?"me":"them"]++;s.opp=VS.opp.name;s.at=Date.now();a[VS.series]=s;
+ const ks=Object.keys(a).sort((x,y)=>(a[y].at||0)-(a[x].at||0));for(const k of ks.slice(30))delete a[k];LS.set(seriesKey(),a);return s}
+function rematchUI(){const b=$("vsAgain");if(!b||!VS||!VS.series)return;
+ if(VS.oppGone){b.textContent=`${VS.opp.name} left the room`;b.disabled=true;return}
+ b.disabled=!!VS.wantRe;b.textContent=VS.wantRe?`Waiting for ${VS.opp.name}…`:VS.oppRe?`${VS.opp.name} wants a rematch · Accept`:"Rematch"}
+function askRematch(){if(!VS||!ROOM)return;VS.wantRe=true;ROOM.send({t:"re",name:myName()});rematchUI();maybeRestart()}
+function maybeRestart(){if(!VS||!VS.wantRe||!VS.oppRe||!VS.isA||VS.restarting)return;VS.restarting=true;const seed=Math.floor(Math.random()*2e9);
+ ROOM.send({t:"restart",seed}).then(()=>beginOnline(VS.room,seed,VS.m,true,VS.opp.name,{series:VS.series,seen:true,rematch:true}))}
 function sendPicks(done){if(!ROOM||!VS)return;const mine=VORDER.filter(id=>S.pick[id]).map(id=>asPick(id,S.pick[id]));
  ROOM.send({t:"picks",pairs:VS.myDone||picksToPairs(mine),slots:VORDER.filter(id=>S.pick[id]),done:!!VS.myDone,name:myName()})}
 function roomMsg(x){if(!VS||VS.kind!=="online")return;
+ if(x.t==="re"){VS.oppRe=true;if(VS.shown&&!VS.wantRe)toast(`${VS.opp.name} wants a rematch`);rematchUI();maybeRestart();return}
+ if(x.t==="restart"){if(!VS.isA&&VS.series)beginOnline(VS.room,x.seed,VS.m,false,VS.opp.name,{series:VS.series,seen:true,rematch:true});return}
  if(x.t==="picks"){VS.oppPairs=x.pairs;VS.oppSlots=x.slots||[];if(x.name)VS.opp.name=x.name;if(x.done)VS.oppDone=true;drawOpps();tryResolve()}
  if(x.t==="hi"||x.t==="start")sendPicks()}
 function roomPresence(list){if(!VS||VS.kind!=="online")return;const opp=list.some(p=>p&&p.id&&p.id!==MYID);
+ if(VS.shown){if(!opp&&VS.series&&!VS.oppGone){VS.oppGone=true;toast(`${VS.opp.name} left the room`);rematchUI()}return}
  if(opp){if(!VS.seen){VS.seen=true;sendPicks()}VS.left=false;VS.leaving=false}
  else if(VS.seen&&!VS.oppDone&&!VS.left&&!VS.leaving){const v=VS;v.leaving=true;setTimeout(()=>{v.leaving=false;if(VS!==v||v.oppDone||v.shown)return;v.left=true;toast(v.opp.name+" left the game");drawOpps();tryResolve()},3500)}}
 function drawOpps(){const e=$("opps");if(!e)return;if(!VS||VS.kind!=="online"||$("app").classList.contains("done")){e.hidden=true;return}
@@ -1006,9 +1126,16 @@ function tryResolve(){if(!VS||VS.kind!=="online"||!VS.myDone||VS.shown)return;
  else return;
  VS.shown=true;const A=VS.isA?VS.mine:theirs,B=VS.isA?theirs:VS.mine,res=playVs(VS.seed,A,B),won=VS.isA?res.aWins:!res.aWins;
  if(!VS.left)vsBump("online",won);
- showVs(vsBoard(`ONLINE · VS ${oppLabel.toUpperCase()} · ${MODES[VS.m].label}`,{name:"You",r:VS.myR},{name:oppLabel,r:teamRating(theirs)},res,VS.isA)+
-  vsButtons("Find another match")+`<h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(VS.mine)}</div><h3 class="vsh3">${VS.left?"CPU":esc(oppLabel.toUpperCase())}'S LINEUP</h3><div class="lineup">${lineupHTML(theirs)}</div>`);
- wireVsButtons(()=>{leaveRoom();VS=null;start();openVsp();findMatch()});const r0=ROOM;ROOM=null;setTimeout(()=>r0&&r0.leave(),4000);if(won)confetti()}
+ let extra="";
+ if(VS.ranked&&!VS.left){const me=myElo(),ex=1/(1+Math.pow(10,(VS.oppElo-me)/400)),nw=Math.max(100,Math.round(me+32*((won?1:0)-ex))),d=nw-me;LS.set("ff17elo",nw);
+  dbAdd("ranked",{pid:PID,name:myName(),elo:nw,won,opp:VS.opp.name,room:VS.room});
+  extra=`<div class="vsban p" style="font-size:18px">Rating ${nw} <span style="color:${d>=0?"#3ddc84":"#ff8a8a"}">(${d>=0?"+":""}${d})</span></div>`}
+ if(VS.series&&!VS.left){const s=seriesAdd(won);extra=`<div class="vsban p" style="font-size:18px">Series: You ${s.me} – ${s.them} ${esc(VS.opp.name)}</div>`}
+ showVs(vsBoard(`${VS.series?"ROOM "+VS.series:VS.ranked?"RANKED":"ONLINE"} · VS ${oppLabel.toUpperCase()} · ${MODES[VS.m].label}`,{name:"You",r:VS.myR},{name:oppLabel,r:teamRating(theirs)},res,VS.isA).replace(/<\/div>$/,extra+"</div>")+
+  vsButtons(VS.series&&!VS.left?"Rematch":"Find another match")+`<h3 class="vsh3">YOUR LINEUP</h3><div class="lineup">${lineupHTML(VS.mine)}</div><h3 class="vsh3">${VS.left?"CPU":esc(oppLabel.toUpperCase())}'S LINEUP</h3><div class="lineup">${lineupHTML(theirs)}</div>`);
+ if(VS.series&&!VS.left){wireVsButtons(askRematch);rematchUI()}
+ else{wireVsButtons(()=>{leaveRoom();VS=null;start();openVsp();findMatch()});const r0=ROOM;ROOM=null;setTimeout(()=>r0&&r0.leave(),4000)}
+ if(won)confetti()}
 addEventListener("pagehide",leaveRoom);
 $("vsFind").onclick=findMatch;$("vsCreate").onclick=createRoom;$("vsJoin").onclick=joinRoom;$("vsCancel").onclick=cancelWait;
 let vsM=MODE;
@@ -1017,7 +1144,7 @@ function openVsp(prefill){vsM=MODE==="modern"?"modern":"classic";renderVsp();if(
 function closeVsp(){if(!$("vsWait").hidden)cancelWait();$("vsp").hidden=true;document.body.style.overflow=""}
 function renderVsp(){for(const b of $("vsEra").children){b.setAttribute("aria-pressed",b.dataset.m===vsM);b.onclick=()=>{vsM=b.dataset.m;renderVsp()}}
  try{$("vsName").value=$("vsName").value||localStorage.getItem("ff17name")||""}catch(e){}
- const r=vsRec();$("vsRec").textContent=`Your 1v1 record: online ${r.ow||0}-${r.ol||0} · vs CPU ${r.cw||0}-${r.cl||0}`}
+ const r=vsRec();$("vsRec").textContent=`Ranked rating: ${myElo()} · online ${r.ow||0}-${r.ol||0} · vs CPU ${r.cw||0}-${r.cl||0}`}
 $("vsClose").onclick=closeVsp;
 $("vsName").onchange=()=>{try{localStorage.setItem("ff17name",cleanName($("vsName").value))}catch(e){}};
 $("vsCpu").onclick=()=>startVs("cpu");
@@ -1029,10 +1156,22 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");set
 $("share").onclick=async()=>{try{await navigator.clipboard.writeText(last);toast("Results copied")}catch(e){toast("Couldn't copy here")}};
 const fmtBest=(b,m)=>m==="gauntlet"?`${b.w} straight`:m==="dynasty"?`${b.r||0}× champs`:`${b.w}-${17-b.w}`;
 function showBest(){let b=null;try{b=JSON.parse(localStorage.getItem(bestKey())||"null")}catch(e){}$("best").textContent=b?fmtBest(b,MODE):"";$("bestPill").style.visibility=b?"visible":"hidden"}
-function start(){if(VS)MODE=VS.m;fresh();DYN={year:0,seasons:[]};G=null;$("app").classList.remove("done","vs");$("vsres").innerHTML="";hideSheet();setReel($("wt"),"?");setReel($("we"),"?");$("hint").textContent=MODES[MODE].desc&&!VS?MODES[MODE].desc:"Spin a team and a decade, then draft one player from that roster.";
+function start(){if(VS)MODE=VS.m;fresh();$("dailyBox").innerHTML="";DYN={year:0,seasons:[]};G=null;$("app").classList.remove("done","vs");$("vsres").innerHTML="";hideSheet();setReel($("wt"),"?");setReel($("we"),"?");$("hint").textContent=MODES[MODE].desc&&!VS?MODES[MODE].desc:"Spin a team and a decade, then draft one player from that roster.";
  if(MODES[MODE].daily&&!VS){if(dailyShowDone())return;dailyRestore()}
  drawTop();drawField();showBest()}
 $("again").onclick=start;
+// ---------- backup / restore ----------
+const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith("ff17"));
+function bkMake(){const o={};for(const k of bkKeys())o[k]=localStorage.getItem(k);return"F17-"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function bkOpen(){$("bkOut").value=bkMake();$("bkIn").value="";$("bkErr").textContent="";$("bk").hidden=false}
+$("bkBtn").onclick=bkOpen;$("bkClose").onclick=()=>{$("bk").hidden=true};
+$("bkCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("bkOut").value);toast("Backup code copied")}catch(e){$("bkOut").select();toast("Long-press the code to copy it")}};
+$("bkGo").onclick=()=>{let o;try{const c=$("bkIn").value.trim().replace(/^F17-/,"");o=JSON.parse(decodeURIComponent(escape(atob(c.replace(/\s+/g,"")))));if(!o||typeof o!=="object"||!Object.keys(o).every(k=>k.startsWith("ff17")))throw 0}catch(e){$("bkErr").textContent="That isn't a valid backup code.";return}
+ let mine=LS.get("ff17hist",[]),theirs=[];try{theirs=JSON.parse(o.ff17hist||"[]")}catch(e){}
+ for(const k in o)if(k!=="ff17hist")try{localStorage.setItem(k,o[k])}catch(e){}
+ const seen=new Set(),all=[...theirs,...mine].filter(g=>!seen.has(g.at)&&seen.add(g.at)).sort((a,b)=>b.at-a.at).slice(0,200);LS.set("ff17hist",all);
+ $("bk").hidden=true;toast(`Restored. ${all.length} games in your history`);setTimeout(()=>location.reload(),900)};
+
 function openHelp(){$("help").hidden=false;$("helpOk").focus()}
 $("helpBtn").onclick=openHelp;$("helpOk").onclick=()=>{$("help").hidden=true;LS.set("ff17seen",1)};
 $("chgMode").onclick=openMp;
