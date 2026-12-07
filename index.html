@@ -972,11 +972,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("mp").hidden)clo
 // ---------- leaderboards (Supabase tables: scores, ranked) ----------
 const PID=(()=>{let v=LS.get("ff17pid",null);if(!v){v=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));LS.set("ff17pid",v)}return v})();
 const myLbName=()=>LS.get("ff17name","");
-async function dbAdd(table,row){try{const c=await getSB();if(!c)return"off";const{error}=await c.from(table).insert(row);if(error){if(/duplicate|unique/i.test(error.message))return"dup";throw error}return"ok"}catch(e){console.warn("leaderboard",e);return"err"}}
+let lastDbErr="";
+async function dbAdd(table,row){try{const c=await getSB();if(!c)return"off";const{error}=await c.from(table).insert(row);if(error){if(/duplicate|unique/i.test(error.message))return"dup";throw error}return"ok"}catch(e){console.warn("leaderboard",e);lastDbErr=String((e&&e.message)||e).slice(0,200)+(e&&e.code?" ("+e.code+")":"");return"err"}}
 async function postScore(kind,score,w,extra){const box=$("lbPost");
  const send=async()=>{const r=await dbAdd("scores",{kind,day:kind==="daily"?todayStr():"",pid:PID,name:myLbName(),score,w,extra});
   if(r==="ok"||r==="dup"){if(kind==="daily")LS.set("ff17dsub",todayStr());if($("lbPost"))$("lbPost").innerHTML="";toast("Posted to the leaderboard")}
-  else if(r!=="off"&&$("lbPost")){$("lbPost").innerHTML=`<div class="postbox"><p>Couldn't reach the leaderboard. Check your internet.</p><button class="hlink" id="lbRetry">Try again</button></div>`;$("lbRetry").onclick=send}};
+  else if(r!=="off"&&$("lbPost")){$("lbPost").innerHTML=`<div class="postbox"><p>Couldn't post to the leaderboard.<br><small style="opacity:.7;word-break:break-word">${esc(lastDbErr)}</small></p><button class="hlink" id="lbRetry">Try again</button></div>`;$("lbRetry").onclick=send}};
  if(myLbName())return send();
  if(!box)return;box.innerHTML=`<div class="postbox"><p>Add your name to post this on the leaderboard:</p><div class="vsrow"><input id="lbName" class="vsin" maxlength="12" autocomplete="off" placeholder="Your name"><button class="vsplay" id="lbGo">Post</button></div></div>`;
  $("lbGo").onclick=()=>{const n=cleanName($("lbName").value);if(!n){$("lbName").focus();return}LS.set("ff17name",n);$("vsName").value=n;send()}}
@@ -993,7 +994,7 @@ async function renderLb(){for(const b of $("lbTabs").children){b.setAttribute("a
   else{let q=c.from("scores").select("pid,name,score,w,extra,created_at").eq("kind",k);if(k==="daily")q=q.eq("day",todayStr());
    const{data,error}=await q.order("score",{ascending:false}).order("created_at",{ascending:true}).limit(300);if(error)throw error;
    const seen=new Set();rows=data.filter(r=>!seen.has(r.pid)&&seen.add(r.pid)).slice(0,50)}}
- catch(e){if(lbK===k)L.innerHTML=`<div class="lbempty">${String(e.message||e)==="off"?"Leaderboards aren't switched on here.":/relation|does not exist|schema|not find/i.test(String(e.message))?"Leaderboards aren't set up yet.":"Couldn't load the leaderboard. Check your internet."}</div>`;return}
+ catch(e){const m=String((e&&(e.message||e.msg))||e);if(lbK===k)L.innerHTML=`<div class="lbempty">${m==="off"?"Leaderboards aren't switched on here.":/relation|does not exist|schema|not find/i.test(m)?"Leaderboards aren't set up yet.":"Couldn't load the leaderboard."}<br><small style="opacity:.7;word-break:break-word">${esc(m.slice(0,200))}${e&&e.code?" ("+esc(String(e.code))+")":""}</small></div>`;return}
  if(lbK!==k)return;
  const fmt=r=>k==="daily"?[`${r.w}-${17-r.w}`,(r.extra&&r.extra.line)||""]:k==="gauntlet"?[`${r.score}`,"straight wins"+(r.extra&&r.extra.r?` · ${r.extra.r} team`:"")]:k==="dynasty"?[`${(r.extra&&r.extra.rings)||0}×`,`${r.w}-${51-r.w} over 3 years`]:[`${r.elo}`,"rating"];
  const title=k==="daily"?`Daily #${dailyNo()} · resets at midnight`:k==="gauntlet"?"Longest win streaks, all time":k==="dynasty"?"Most titles in 3 years, all time":"Highest 1v1 rating";
