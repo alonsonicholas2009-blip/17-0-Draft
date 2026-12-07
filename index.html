@@ -749,6 +749,22 @@ const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();r
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function passerRating(c,a,y,t,i){if(!a)return 0;const k=v=>clamp(v,0,2.375);return(k((c/a-.3)*5)+k((y/a-3)*.25)+k(t/a*20)+k(2.375-i/a*25))/6*100}
 const DEF_EST={LB:{t:92,s:3},S:{t:72,s:.8},CB:{t:58,s:.4},DE:{t:46,s:7},DT:{t:38,s:4},NT:{t:35,s:2.5}};
+// Tie the passing game together: the QB throws what his receivers catch (they get ~3/4 of a team's passing yards;
+// the rest goes to backups), a great receiving corps lifts the QB, and a weak QB drags his receivers down a little.
+function syncPassing(lines,picks){
+ const qb=lines.find(L=>L.slot==="QB");if(!qb)return;const qp=picks.find(p=>p.slot==="QB");
+ const rcv=lines.filter(L=>/^(WR|TE)/.test(L.slot)),rb=lines.find(L=>L.slot==="RB");
+ const q=clamp(((qp&&qp.o)||80)-70,0,25)/25,drag=.9+.1*q;            // 70-rated QB: receivers x0.90 … 95+: untouched
+ for(const L of rcv){const k=L.k;k.rec=Math.round(k.rec*drag);k.yds=Math.round(k.yds*drag);k.td=Math.round(k.td*drag);
+  L.line=`${k.rec} rec · ${k.yds.toLocaleString()} yds · ${(k.yds/Math.max(1,k.rec)).toFixed(1)} avg · ${k.td} TD`}
+ if(rb&&rb.k.recy!=null){rb.k.recy=Math.round(rb.k.recy*drag);rb.k.rec=Math.round(rb.k.rec*drag);rb.k.tot=rb.k.ry+rb.k.recy;
+  rb.line=`${rb.k.att} car · ${rb.k.ry.toLocaleString()} yds · ${(rb.k.ry/Math.max(1,rb.k.att)).toFixed(1)} ypc · ${rb.k.td} TD · ${rb.k.rec} rec · ${rb.k.recy} rec yds`}
+ const recY=rcv.reduce((s,L)=>s+L.k.yds,0)+((rb&&rb.k.recy)||0),recTD=rcv.reduce((s,L)=>s+L.k.td,0);
+ const g=qb.G/17,k=qb.k,full=x=>x/Math.max(g,.5);                     // what the QB would do over a full season
+ let teamY=Math.max(.35*full(k.yds)+.65*recY/.76,recY/.88),teamTD=Math.max(.35*full(k.td)+.65*recTD/.78,recTD/.92);
+ const yds=Math.round(Math.min(5450,teamY*g)),td=clamp(Math.round(Math.min(55,teamTD*g)),0,55),it=k.it;
+ const ypa=clamp(k.ypa+(yds>k.yds?.25:0),5.6,9.6),att=Math.round(yds/ypa),cmp=Math.round(att*k.cp);
+ Object.assign(k,{yds,td});qb.line=`${yds.toLocaleString()} yds · ${td} TD · ${it} INT · ${(cmp/Math.max(1,att)*100).toFixed(1)}% · ${passerRating(cmp,att,yds,td,it).toFixed(1)} rtg`}
 function simSeason(picks,wins,r){
  const tb=(wins-8.5)/8.5;          // team context: -1 (0-17) .. +1 (17-0)
  const lines=picks.map(p=>{
@@ -761,11 +777,11 @@ function simSeason(picks,wins,r){
    const td=clamp(Math.round(v(s[1],20)*f*(1+tb*.12)),0,52),it=clamp(Math.round(v(s[2],12)*f*(1-tb*.12)),0,30);
    const ypa=clamp(6.1+(rt-75)*.045+gauss()*.25,5.6,9.4),att=Math.round(yds/ypa);
    const cp=clamp(.53+(rt-70)*.0042+gauss()*.012,.5,.72),cmp=Math.round(att*cp);
-   return{slot:p.slot,n:p.n,pos:p.p,G,line:`${yds.toLocaleString()} yds · ${td} TD · ${it} INT · ${(cmp/att*100).toFixed(1)}% · ${passerRating(cmp,att,yds,td,it).toFixed(1)} rtg`,k:{yds,td,it}}}
+   return{slot:p.slot,n:p.n,pos:p.p,G,line:`${yds.toLocaleString()} yds · ${td} TD · ${it} INT · ${(cmp/att*100).toFixed(1)}% · ${passerRating(cmp,att,yds,td,it).toFixed(1)} rtg`,k:{yds,td,it,ypa,cp}}}
   if(g0==="RB"){
    const ypc=clamp(v(s[3],4.2)+gauss()*.25,3.2,6.3),ry=Math.round(Math.min(v(s[0],700)*f*(1+tb*.05),390*ypc,2100)),att=Math.round(ry/ypc);
    const td=clamp(Math.round(v(s[1],5)*f*(1+tb*.1)),0,27),recy=Math.round(Math.min(v(s[2],200)*f,1000)),rec=Math.round(Math.min(recy/clamp(7.8+gauss()*.8,6.5,11),105));
-   return{slot:p.slot,n:p.n,pos:p.p,G,line:`${att} car · ${ry.toLocaleString()} yds · ${(ry/Math.max(1,att)).toFixed(1)} ypc · ${td} TD · ${rec} rec · ${recy} rec yds`,k:{ry,td,tot:ry+recy}}}
+   return{slot:p.slot,n:p.n,pos:p.p,G,line:`${att} car · ${ry.toLocaleString()} yds · ${(ry/Math.max(1,att)).toFixed(1)} ypc · ${td} TD · ${rec} rec · ${recy} rec yds`,k:{ry,td,tot:ry+recy,att,rec,recy}}}
   if(g0==="WR"||g0==="TE"){
    const ypr=s[0]?s[1]/s[0]:(g0==="TE"?11:14),rec=Math.round(Math.min(v(s[0],50)*f*(1+tb*.03),145)),yds=Math.round(Math.min(rec*ypr*(1+gauss()*.05),1950));
    const td=clamp(Math.round(v(s[2],5)*f*(1+tb*.1)),0,23);
@@ -774,6 +790,7 @@ function simSeason(picks,wins,r){
   const tk=Math.round(Math.min(v(s[0],est.t)*f,175)),sk=clamp(Math.round(v(s[1],est.s)*f*2)/2,0,22.5),it=clamp(Math.round(v(s[2],/^(CB|S)$/.test(p.p)?2:.5)*f*(1+gauss()*.35)),0,11);
   return{slot:p.slot,n:p.n,pos:p.p,G,line:`${tk} tkl · ${sk} sacks · ${it} INT`,k:{tk,sk,it}}
  });
+ syncPassing(lines,picks);
  const ppg=clamp(21.5+(r-85)*.75+tb*4+gauss()*1.2,12,36),diff=tb*11+gauss()*1.2,pa=clamp(ppg-diff,11,33);
  // a few realistic season honors for standout lines
  for(const L of lines){
